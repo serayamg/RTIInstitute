@@ -503,7 +503,7 @@ export function VerifiedProofSection({
             Deliverable Terstandar untuk Pertanggungjawaban HRD
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            Setiap peserta dan unit kerja memperoleh kertas kerja aplikatif, workbook terstruktur, serta action plan 30-60-90 hari. Logo &amp; testimoni klien hanya dipublikasikan setelah verifikasi tertulis.
+            Setiap peserta dan unit kerja memperoleh kertas kerja aplikatif, workbook terstruktur, serta action plan 30-60-90 hari. Ilustrasi berikut menggambarkan jenis keluaran, bukan dokumen atau hasil aktual klien. Logo &amp; testimoni klien hanya dipublikasikan setelah verifikasi tertulis.
           </p>
         </div>
 
@@ -521,7 +521,7 @@ export function VerifiedProofSection({
                     {docRefs[idx] ?? `DOC-RTI-0${idx + 1}`}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[var(--teal)]">
-                    <CheckCircle2 className="h-3 w-3" /> Terverifikasi
+                    <CheckCircle2 className="h-3 w-3" /> Ilustrasi keluaran
                   </span>
                 </div>
 
