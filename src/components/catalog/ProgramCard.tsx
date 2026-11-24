@@ -153,19 +153,19 @@ export function ProgramCard({
           }`}
         >
           <span
-            className={`inline-flex max-w-[74%] items-center gap-1.5 truncate rounded-full border border-white/80 px-2.5 py-1 text-[10.5px] font-bold shadow-xs ${pill.bg}`}
+            className={`inline-flex max-w-[74%] items-center gap-1.5 truncate rounded-full border border-white/80 px-2.5 py-1 text-[13px] font-bold shadow-xs ${pill.bg}`}
           >
             <PillIcon className="h-3 w-3 shrink-0" />
             <span className="truncate">{program.academy.shortName}</span>
           </span>
 
           {program.isFlagship ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#F4CE72] to-[#D9A238] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0F2342] shadow-xs">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#F4CE72] to-[#D9A238] px-2.5 py-0.5 text-[13px] font-extrabold text-[#0F2342] shadow-xs">
               <Sparkles className="h-2.5 w-2.5" />
               Populer
             </span>
           ) : program.isNew ? (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-gradient-to-r from-[#F4CE72] to-[#D9A238] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0F2342] shadow-xs">
+            <span className="inline-flex shrink-0 items-center rounded-full bg-gradient-to-r from-[#F4CE72] to-[#D9A238] px-2.5 py-0.5 text-[13px] font-extrabold text-[#0F2342] shadow-xs">
               Baru
             </span>
           ) : null}
@@ -192,12 +192,12 @@ export function ProgramCard({
         </h3>
 
         {/* Description */}
-        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           {program.taglineId}
         </p>
 
         {/* Metadata Row: Level + Duration */}
-        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11.5px] font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300">
+        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[13px] font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300">
           <span className="inline-flex items-center gap-1.5 truncate">
             <LevelIcon className="h-3.5 w-3.5 shrink-0 text-[#1B4B8A] dark:text-[#93C5FD]" />
             <span className="truncate">{levelLabel}</span>
@@ -212,7 +212,7 @@ export function ProgramCard({
         <div className="mt-3.5 flex items-center gap-1.5">
           <Link
             href={`/program/${program.slug}`}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#102A52] px-3.5 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4A039] dark:text-[#091527] dark:hover:bg-[#E5B853]"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#102A52] px-3.5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4A039] dark:text-[#091527] dark:hover:bg-[#E5B853]"
           >
             Lihat Detail
             <ArrowRight className="h-3.5 w-3.5" />
