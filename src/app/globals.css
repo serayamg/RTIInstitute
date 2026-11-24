@@ -152,6 +152,29 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes rti-fade-in {
+  from {
+    opacity: 0.65;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rti-slide-fade {
+  animation: rti-fade-in 220ms ease-out both;
+}
+
+.rti-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.rti-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

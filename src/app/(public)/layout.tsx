@@ -1,11 +1,10 @@
 import React from "react";
-import { prisma } from "@/lib/db/prisma";
+import { getHeaderAcademies } from "@/lib/catalog/queries";
 import { getHeaderMenu, getSiteSettings } from "@/lib/cms/settings";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomBar } from "@/components/layout/MobileBottomBar";
-import { QuoteCartDrawer } from "@/components/layout/QuoteCartDrawer";
-import { CompareDrawer } from "@/components/catalog/CompareDrawer";
+import { DeferredPublicDrawers } from "@/components/layout/DeferredOverlays";
 import { PdpConsentBanner } from "@/components/shared/PdpConsentBanner";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 
@@ -16,29 +15,11 @@ export default async function PublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, menuItems, academies] = await Promise.all([
+  const [settings, menuItems, academyLinks] = await Promise.all([
     getSiteSettings(),
     getHeaderMenu(),
-    prisma.academy.findMany({
-      where: { status: "PUBLISHED", deletedAt: null },
-      orderBy: { sortOrder: "asc" },
-      select: {
-        code: true,
-        slug: true,
-        shortName: true,
-        colorHex: true,
-        _count: { select: { programs: { where: { status: "PUBLISHED", deletedAt: null } } } },
-      },
-    }),
+    getHeaderAcademies(),
   ]);
-
-  const academyLinks = academies.map((a) => ({
-    code: a.code,
-    slug: a.slug,
-    shortName: a.shortName,
-    colorHex: a.colorHex,
-    programCount: a._count.programs,
-  }));
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -48,8 +29,7 @@ export default async function PublicLayout({
       </main>
       <SiteFooter settings={settings} />
       <MobileBottomBar />
-      <QuoteCartDrawer />
-      <CompareDrawer />
+      <DeferredPublicDrawers />
       <PdpConsentBanner currentPolicyVersion={settings.pdp.policyVersion} />
       <AnalyticsProvider policyVersion={settings.pdp.policyVersion} />
     </div>

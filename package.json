@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build --webpack",
+    "build:hostinger": "CIRCLE_NODE_TOTAL=2 NEXT_BUILD_CPUS=1 TOKIO_WORKER_THREADS=1 npm run build",
     "start": "next start",
     "lint": "eslint src prisma scripts tests next.config.ts vitest.config.ts",
     "typecheck": "tsc --noEmit",

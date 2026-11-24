@@ -9,7 +9,7 @@ import { getServerLocale } from "@/lib/i18n/locale";
 import { buildRootMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, serializeJsonLd } from "@/lib/seo/structured-data";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { PriceUnlockModal } from "@/components/shared/PriceUnlockModal";
+import { DeferredPriceUnlockModal } from "@/components/layout/DeferredOverlays";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -88,7 +88,7 @@ export default async function RootLayout({
           initialPriceUnlocked={Boolean(priceAccess)}
         >
           {children}
-          <PriceUnlockModal />
+          <DeferredPriceUnlockModal />
         </AppProviders>
       </body>
     </html>

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_SERVER } from "next/constants";
+import { isManagedIngressMode } from "./src/lib/auth/ingress";
 import { assertProductionEnvironment } from "./src/lib/config/runtime-environment";
 
 const securityHeaders = [
@@ -18,7 +19,7 @@ const nextConfig: NextConfig = {
   experimental: {
     proxyClientMaxBodySize: "26mb",
     cpus: Math.max(1, Number.parseInt(process.env.NEXT_BUILD_CPUS ?? "1", 10) || 1),
-    workerThreads: false,
+    workerThreads: isManagedIngressMode(),
     webpackBuildWorker: false,
     webpackMemoryOptimizations: true,
     staticGenerationMaxConcurrency: 2,
@@ -29,6 +30,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
     localPatterns: [{ pathname: "/brand/**", search: "" }],
     maximumRedirects: 0,
     contentDispositionType: "attachment",

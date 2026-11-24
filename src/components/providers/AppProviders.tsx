@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MotionConfig } from "framer-motion";
 import type { ClientSiteSettings } from "@/lib/cms/settings";
 import type { PricingFormat } from "@/lib/pricing/engine";
 import type { PublishedPrice } from "@/lib/pricing/visibility";
@@ -286,7 +285,6 @@ export function AppProviders({
   };
 
   return (
-    <MotionConfig reducedMotion="user">
       <AppContext.Provider
         value={{
           settings,
@@ -331,7 +329,6 @@ export function AppProviders({
           </div>
         )}
       </AppContext.Provider>
-    </MotionConfig>
   );
 }
 

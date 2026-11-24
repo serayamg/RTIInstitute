@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import useEmblaCarousel from "embla-carousel-react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface AcademySlideDTO {
@@ -17,22 +16,16 @@ export interface AcademySlideDTO {
 }
 
 export function AcademyCarousel({ academies }: { academies: AcademySlideDTO[] }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    slidesToScroll: 1,
-    containScroll: "trimSnaps",
-  });
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
-  useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => setActiveIdx(emblaApi.selectedScrollSnap());
-    emblaApi.on("select", onSelect);
-    onSelect();
-    return () => {
-      emblaApi.off("select", onSelect);
-    };
-  }, [emblaApi]);
+  const scrollByCard = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const step = Math.max(280, Math.round(el.clientWidth * 0.65));
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+    setActiveIdx((prev) => Math.max(0, Math.min(academies.length - 1, prev + direction)));
+  };
 
   return (
     <section
@@ -63,7 +56,7 @@ export function AcademyCarousel({ academies }: { academies: AcademySlideDTO[] })
             </span>
             <button
               type="button"
-              onClick={() => emblaApi?.scrollPrev()}
+              onClick={() => scrollByCard(-1)}
               aria-label="Academy sebelumnya"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] text-[var(--text-primary)] transition hover:border-[#0B1F3A] hover:bg-[var(--surface)]"
             >
@@ -71,7 +64,7 @@ export function AcademyCarousel({ academies }: { academies: AcademySlideDTO[] })
             </button>
             <button
               type="button"
-              onClick={() => emblaApi?.scrollNext()}
+              onClick={() => scrollByCard(1)}
               aria-label="Academy berikutnya"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] text-[var(--text-primary)] transition hover:border-[#0B1F3A] hover:bg-[var(--surface)]"
             >
@@ -80,13 +73,15 @@ export function AcademyCarousel({ academies }: { academies: AcademySlideDTO[] })
           </div>
         </div>
 
-        <div className="mt-8 overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-4 pb-2">
+        <div
+          ref={scrollerRef}
+          className="rti-no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-smooth"
+        >
             {academies.map((ac, i) => (
               <article
                 key={ac.code}
                 onMouseEnter={() => setActiveIdx(i)}
-                className="group rti-card rti-card-hover relative flex min-w-0 flex-[0_0_84%] flex-col overflow-hidden p-6 sm:flex-[0_0_46%] lg:flex-[0_0_31.8%]"
+                className="group rti-card rti-card-hover relative flex min-w-0 flex-[0_0_84%] snap-start flex-col overflow-hidden p-6 sm:flex-[0_0_46%] lg:flex-[0_0_31.8%]"
               >
                 {/* Crisp 2px Academy Accent Top Bar */}
                 <div
@@ -138,7 +133,6 @@ export function AcademyCarousel({ academies }: { academies: AcademySlideDTO[] })
                 </div>
               </article>
             ))}
-          </div>
         </div>
       </div>
     </section>

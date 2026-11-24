@@ -171,7 +171,7 @@ export function SiteHeader({
             alt={`Logo ${settings.brand.name}`}
             width={44}
             height={44}
-            priority
+            loading="eager"
             className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
           />
           <div className="min-w-0 leading-tight">

@@ -1,12 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -212,42 +209,58 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
     () => true,
   );
   const [isPaused, setIsPaused] = useState(false);
+  const [isHoveredOrFocused, setIsHoveredOrFocused] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [showSuggest, setShowSuggest] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const slideCount = slides.length;
 
-  const [autoplay] = useState(() => Autoplay({
-    delay: 7000, stopOnInteraction: false, stopOnMouseEnter: true, stopOnFocusIn: true,
-  }));
-
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: "start" },
-    prefersReduced ? [] : [autoplay]
+  const scrollTo = useCallback(
+    (index: number) => {
+      if (slideCount === 0) return;
+      setSelectedIndex(((index % slideCount) + slideCount) % slideCount);
+    },
+    [slideCount],
   );
 
+  const scrollPrev = useCallback(() => {
+    setSelectedIndex((prev) => (slideCount ? (prev - 1 + slideCount) % slideCount : 0));
+  }, [slideCount]);
+
+  const scrollNext = useCallback(() => {
+    setSelectedIndex((prev) => (slideCount ? (prev + 1) % slideCount : 0));
+  }, [slideCount]);
+
   useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap());
-    emblaApi.on("select", onSelect);
-    return () => {
-      emblaApi.off("select", onSelect);
-    };
-  }, [emblaApi]);
+    if (prefersReduced || isPaused || isHoveredOrFocused || slideCount <= 1) return;
+    const timer = window.setInterval(scrollNext, 7000);
+    return () => window.clearInterval(timer);
+  }, [prefersReduced, isPaused, isHoveredOrFocused, slideCount, scrollNext]);
 
   const togglePause = useCallback(() => {
-    if (isPaused) {
-      autoplay.play();
-      setIsPaused(false);
-    } else {
-      autoplay.stop();
-      setIsPaused(true);
-    }
-  }, [autoplay, isPaused]);
+    setIsPaused((prev) => !prev);
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") emblaApi?.scrollPrev();
-    if (e.key === "ArrowRight") emblaApi?.scrollNext();
+    if (e.key === "ArrowLeft") scrollPrev();
+    if (e.key === "ArrowRight") scrollNext();
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) scrollNext();
+      else scrollPrev();
+    }
   };
 
   useEffect(() => {
@@ -300,9 +313,24 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
         {/* grid-cols-1 (minmax(0,1fr)) + min-w-0 keep the slide track from widening the column on phones. */}
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center">
           {/* Left Column: Sovereign Editorial Copy + HRD Governance Value Props */}
-          <div className="min-w-0 lg:col-span-7">
-            <div className="overflow-hidden" ref={emblaRef}>
-              <div className="flex">
+          <div
+            className="min-w-0 lg:col-span-7"
+            onMouseEnter={() => setIsHoveredOrFocused(true)}
+            onMouseLeave={() => setIsHoveredOrFocused(false)}
+            onFocus={() => setIsHoveredOrFocused(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setIsHoveredOrFocused(false);
+            }}
+          >
+            <div
+              className="overflow-hidden"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translate3d(-${selectedIndex * 100}%, 0, 0)` }}
+              >
                 {slides.map((slide, idx) => {
                   // One h1 per page: later slides use h2 with the same styling.
                   const Heading = idx === 0 ? "h1" : "h2";
@@ -361,7 +389,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
             {/* Structured Bank HRD & Procurement Assurance Ledger */}
             <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[var(--border-subtle)]">
               <div className="sm:pr-4">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#856426] dark:text-[#E2C78E]">
                   {isEn ? "Regulatory Alignment" : "Keselarasan Regulasi"}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
@@ -369,7 +397,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                 </p>
               </div>
               <div className="sm:px-4">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#856426] dark:text-[#E2C78E]">
                   {isEn ? "Curriculum Architecture" : "Arsitektur Kurikulum"}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
@@ -377,7 +405,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                 </p>
               </div>
               <div className="sm:pl-4">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#856426] dark:text-[#E2C78E]">
                   {isEn ? "Bank Procurement Standard" : "Standar Pengadaan Bank"}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
@@ -393,7 +421,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => emblaApi?.scrollTo(i)}
+                    onClick={() => scrollTo(i)}
                     aria-label={`Pilih slide ${i + 1}`}
                     aria-current={i === selectedIndex ? "true" : undefined}
                     className="group flex h-6 flex-1 items-center"
@@ -425,7 +453,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => emblaApi?.scrollPrev()}
+                  onClick={scrollPrev}
                   aria-label="Slide sebelumnya"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--card-bg)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 >
@@ -433,7 +461,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => emblaApi?.scrollNext()}
+                  onClick={scrollNext}
                   aria-label="Slide berikutnya"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--card-bg)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 >
@@ -445,14 +473,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
 
           {/* Right Column: Boardroom Curriculum Dossier Card with Authentic Executive Photo */}
           <div className="hidden lg:col-span-5 lg:block">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedIndex}
-                initial={{ opacity: 0.65, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0.65, y: -4 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-              >
+            <div key={selectedIndex} className="rti-slide-fade">
                 <div className="overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--card-bg)] shadow-lg shadow-[#0B1F3A]/8">
                   {/* Editorial Boardroom Photography Banner */}
                   <div className="relative h-32 w-full overflow-hidden bg-[#0B1F3A]">
@@ -460,7 +481,6 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                       src="/brand/executive-boardroom.jpg"
                       alt="Ruang pembelajaran eksekutif perbankan RTI Institute"
                       fill
-                      priority
                       sizes="(min-width: 1024px) 42vw, 100vw"
                       className="object-cover object-center"
                     />
@@ -544,8 +564,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideDTO[] }) {
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+            </div>
           </div>
         </div>
 

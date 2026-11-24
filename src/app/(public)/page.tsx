@@ -5,15 +5,16 @@ import { z } from "zod";
 import { AcademyCarousel } from "@/components/carousels/AcademyCarousel";
 import { FlagshipCarousel } from "@/components/carousels/FlagshipCarousel";
 import { HeroCarousel } from "@/components/carousels/HeroCarousel";
-import { HomeHeroBanner } from "@/components/home/HomepageRedesign";
+import {
+  FinalCtaSection,
+  SegmentTilesSection,
+} from "@/components/home/HomeSections";
 import {
   FactualStatsSection,
-  FinalCtaSection,
   HotTopicsSection,
   PartnershipLadderSection,
-  SegmentTilesSection,
   VerifiedProofSection,
-} from "@/components/home/HomeSections";
+} from "@/components/home/HomeStaticSections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
@@ -117,8 +118,12 @@ export default async function HomePage() {
 
   const faqJsonLd = buildFaqJsonLd(HOME_B2B_FAQS);
 
+  const heroNode = slides.length
+    ? <HeroCarousel slides={slides} />
+    : await import("@/components/home/HomepageRedesign").then(({ HomeHeroBanner }) => <HomeHeroBanner />);
+
   const blocks: Record<(typeof homeBlockTypes)[number], React.ReactNode> = {
-    HERO_CAROUSEL: slides.length ? <HeroCarousel slides={slides} /> : <HomeHeroBanner />,
+    HERO_CAROUSEL: heroNode,
     SEGMENT_TILES: <SegmentTilesSection segments={home.segments.map(
       ({ slug, nameId, icon, examplesText, dominantNeeds, status }) => ({ slug, nameId, icon, examplesText, dominantNeeds, status }),
     )} />,

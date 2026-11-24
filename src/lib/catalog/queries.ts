@@ -508,6 +508,31 @@ export async function queryPublicPrograms(
   return { ...result, items: result.items.map((card) => publishProgramCard(card, mode, pricing)) };
 }
 
+export const getHeaderAcademies = unstable_cache(
+  async () => {
+    const academies = await prisma.academy.findMany({
+      where: { status: "PUBLISHED", deletedAt: null },
+      orderBy: { sortOrder: "asc" },
+      select: {
+        code: true,
+        slug: true,
+        shortName: true,
+        colorHex: true,
+        _count: { select: { programs: { where: { status: "PUBLISHED", deletedAt: null } } } },
+      },
+    });
+    return academies.map((a) => ({
+      code: a.code,
+      slug: a.slug,
+      shortName: a.shortName,
+      colorHex: a.colorHex,
+      programCount: a._count.programs,
+    }));
+  },
+  ["header-academies"],
+  { tags: ["catalog"], revalidate: 300 },
+);
+
 export const getFilterFacets = unstable_cache(
   async () => {
     const [academies, clusters, segments, regulations] = await Promise.all([

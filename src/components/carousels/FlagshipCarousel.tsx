@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import useEmblaCarousel from "embla-carousel-react";
 import {
   ArrowRight,
   ChevronDown,
@@ -39,12 +38,15 @@ export function FlagshipCarousel({
   disclaimer: string;
 }) {
   const { addToCart, priceMode } = useApp();
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    slidesToScroll: 1,
-    containScroll: "trimSnaps",
-  });
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const [expandedCode, setExpandedCode] = useState<string | null>(null);
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const step = Math.max(300, Math.round(el.clientWidth * 0.7));
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
 
   return (
     <section
@@ -78,7 +80,7 @@ export function FlagshipCarousel({
             </Link>
             <button
               type="button"
-              onClick={() => emblaApi?.scrollPrev()}
+              onClick={() => scrollByCard(-1)}
               aria-label="Flagship sebelumnya"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] transition hover:border-[#0B1F3A] hover:bg-[var(--surface)]"
             >
@@ -86,7 +88,7 @@ export function FlagshipCarousel({
             </button>
             <button
               type="button"
-              onClick={() => emblaApi?.scrollNext()}
+              onClick={() => scrollByCard(1)}
               aria-label="Flagship berikutnya"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] transition hover:border-[#0B1F3A] hover:bg-[var(--surface)]"
             >
@@ -95,8 +97,10 @@ export function FlagshipCarousel({
           </div>
         </div>
 
-        <div className="mt-8 overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-4 pb-2">
+        <div
+          ref={scrollerRef}
+          className="rti-no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-smooth"
+        >
             {flagships.map((flg) => {
               const isExpanded = expandedCode === flg.code;
               const accent = flg.academy?.colorHex ?? "#1B4B8A";
@@ -105,7 +109,7 @@ export function FlagshipCarousel({
               return (
                 <article
                   key={flg.code}
-                  className="group rti-card rti-card-hover flex min-w-0 flex-[0_0_88%] flex-col overflow-hidden sm:flex-[0_0_48%] lg:flex-[0_0_38%]"
+                  className="group rti-card rti-card-hover flex min-w-0 flex-[0_0_88%] snap-start flex-col overflow-hidden sm:flex-[0_0_48%] lg:flex-[0_0_38%]"
                 >
                   {/* Formal Sovereign Navy Executive Band */}
                   <div className="relative flex items-center justify-between border-b border-[#D4B474]/35 bg-[#0B1F3A] px-5 py-3.5 text-white">
@@ -224,7 +228,6 @@ export function FlagshipCarousel({
                 </article>
               );
             })}
-          </div>
         </div>
       </div>
     </section>
