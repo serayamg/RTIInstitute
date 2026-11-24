@@ -254,7 +254,7 @@ export function ProgramExplorerClient({
                     : "text-[#173664] group-hover:text-[#C99632] dark:text-[#93C5FD]"
                 }`}
               />
-              <span className="mt-2 text-[11.5px] font-bold leading-tight">
+              <span className="mt-2 text-[13px] font-bold leading-tight">
                 Semua Program
               </span>
             </button>
@@ -282,7 +282,7 @@ export function ProgramExplorerClient({
                         : "text-[#173664] group-hover:text-[#C99632] dark:text-[#93C5FD]"
                     }`}
                   />
-                  <span className="mt-2 text-[11.5px] font-bold leading-tight">
+                  <span className="mt-2 text-[13px] font-bold leading-tight">
                     {cat.label}
                   </span>
                 </button>
@@ -321,7 +321,7 @@ export function ProgramExplorerClient({
               onClick={() => setMobileFiltersOpen((v) => !v)}
               aria-expanded={mobileFiltersOpen}
               aria-controls="catalog-filters"
-              className="inline-flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-[#0F2342] lg:hidden dark:border-white/15 dark:bg-[#102038] dark:text-white"
+              className="inline-flex h-12 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-[#0F2342] lg:hidden dark:border-white/15 dark:bg-[#102038] dark:text-white"
             >
               <SlidersHorizontal className="h-4 w-4" />
               Filter
@@ -339,7 +339,7 @@ export function ProgramExplorerClient({
               type="button"
               aria-pressed={activeRequirement === value}
               onClick={() => updateParam({ mandatory: activeRequirement === value ? null : value })}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-xs font-bold ${color} ${activeRequirement === value ? "ring-2 ring-current ring-inset" : ""}`}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-bold ${color} ${activeRequirement === value ? "ring-2 ring-current ring-inset" : ""}`}
             >
               <ShieldCheck className="size-4" aria-hidden="true" />
               {label}
@@ -370,7 +370,7 @@ export function ProgramExplorerClient({
                   type="button"
                   onClick={clearAll}
                   disabled={!hasFilters}
-                  className="text-xs font-semibold text-[#1B4B8A] transition hover:underline disabled:opacity-45 dark:text-[#93C5FD]"
+                  className="text-sm font-semibold text-[#1B4B8A] transition hover:underline disabled:opacity-45 dark:text-[#93C5FD]"
                 >
                   Reset
                 </button>
@@ -378,7 +378,7 @@ export function ProgramExplorerClient({
 
               {/* Kategori */}
               <div className="mt-4">
-                <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-slate-100">
+                <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-slate-100">
                   Kategori
                 </h3>
                 <div className="mt-2.5 space-y-2">
@@ -387,7 +387,7 @@ export function ProgramExplorerClient({
                     return (
                       <label
                         key={cat.key}
-                        className="flex cursor-pointer items-center justify-between gap-2 text-xs text-slate-700 hover:text-[#0F2342] dark:text-slate-300"
+                        className="flex cursor-pointer items-center justify-between gap-2 text-sm text-slate-700 hover:text-[#0F2342] dark:text-slate-300"
                       >
                         <span className="flex items-center gap-2.5">
                           <input
@@ -402,7 +402,7 @@ export function ProgramExplorerClient({
                             {cat.label}
                           </span>
                         </span>
-                        <span className="tabular-nums text-[11px] font-medium text-slate-400">
+                        <span className="tabular-nums text-[13px] font-medium text-slate-400">
                           ({categoryCounts[cat.key] ?? 0})
                         </span>
                       </label>
@@ -413,7 +413,7 @@ export function ProgramExplorerClient({
 
               {/* Level Program */}
               <div className="mt-5 border-t border-slate-100 pt-4 dark:border-white/10">
-                <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-slate-100">
+                <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-slate-100">
                   Level Program
                 </h3>
                 <div className="mt-2.5 space-y-2.5">
@@ -422,7 +422,7 @@ export function ProgramExplorerClient({
                     return (
                       <label
                         key={lvl.value}
-                        className="flex cursor-pointer items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300"
+                        className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300"
                       >
                         <input
                           type="checkbox"
@@ -433,11 +433,11 @@ export function ProgramExplorerClient({
                           className="h-4 w-4 rounded border-slate-300 accent-[#102A52]"
                         />
                         <span
-                          className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-bold ${lvl.pillClass}`}
+                          className={`inline-flex rounded-md px-2 py-0.5 text-[13px] font-bold ${lvl.pillClass}`}
                         >
                           {lvl.badge}
                         </span>
-                        <span className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300">
+                        <span className="text-[13px] font-medium text-slate-600 dark:text-slate-300">
                           {lvl.sub}
                         </span>
                       </label>
@@ -448,7 +448,7 @@ export function ProgramExplorerClient({
 
               {/* Format Pelatihan */}
               <div className="mt-5 border-t border-slate-100 pt-4 dark:border-white/10">
-                <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-slate-100">
+                <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-slate-100">
                   Format Pelatihan
                 </h3>
                 <div className="mt-2.5 space-y-2">
@@ -457,7 +457,7 @@ export function ProgramExplorerClient({
                     return (
                       <label
                         key={fmt.value}
-                        className="flex cursor-pointer items-center gap-2.5 text-xs text-slate-700 hover:text-[#0F2342] dark:text-slate-300"
+                        className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-700 hover:text-[#0F2342] dark:text-slate-300"
                       >
                         <input
                           type="checkbox"
@@ -478,7 +478,7 @@ export function ProgramExplorerClient({
 
               {/* Durasi */}
               <div className="mt-5 border-t border-slate-100 pt-4 dark:border-white/10">
-                <h3 className="font-sans text-xs font-extrabold text-[#0F2342] dark:text-slate-100">
+                <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-slate-100">
                   Durasi
                 </h3>
                 <div className="mt-2.5 space-y-2">
@@ -487,7 +487,7 @@ export function ProgramExplorerClient({
                     return (
                       <label
                         key={dur.value}
-                        className="flex cursor-pointer items-center gap-2.5 text-xs text-slate-700 hover:text-[#0F2342] dark:text-slate-300"
+                        className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-700 hover:text-[#0F2342] dark:text-slate-300"
                       >
                         <input
                           type="checkbox"
@@ -519,12 +519,12 @@ export function ProgramExplorerClient({
                   </h3>
                 </div>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Konsultasikan kebutuhan pengembangan SDM bank Anda dengan tim kami.
               </p>
               <Link
-                href="/kontak"
-                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-4 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105"
+                href="/kontak#quick-inquiry"
+                className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DFB252] via-[#CFA03F] to-[#BD8C2F] px-4 text-sm font-extrabold text-white shadow-sm transition hover:brightness-105"
               >
                 Konsultasi Sekarang
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -550,14 +550,14 @@ export function ProgramExplorerClient({
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <button type="button" aria-haspopup="dialog" onClick={() => setSavedOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#0F2342] hover:border-[#D4A039] dark:border-white/15 dark:bg-[#102038] dark:text-white">
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[#0F2342] hover:border-[#D4A039] dark:border-white/15 dark:bg-[#102038] dark:text-white">
                   <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
                   Tersimpan ({savedPrograms.length})
                 </button>
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="sort-programs"
-                    className="text-xs font-medium text-slate-500 dark:text-slate-400"
+                    className="text-sm font-medium text-slate-500 dark:text-slate-400"
                   >
                     Urutkan:
                   </label>
@@ -565,7 +565,7 @@ export function ProgramExplorerClient({
                     id="sort-programs"
                     value={activeSort}
                     onChange={(e) => updateParam({ sort: e.target.value })}
-                    className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-xs font-semibold text-[#0F2342] shadow-2xs focus:border-[#D4A039] focus:outline-none dark:border-white/15 dark:bg-[#102038] dark:text-white"
+                    className="h-9 rounded-lg border border-slate-200/90 bg-white px-3 text-sm font-semibold text-[#0F2342] shadow-2xs focus:border-[#D4A039] focus:outline-none dark:border-white/15 dark:bg-[#102038] dark:text-white"
                   >
                     <option value="relevance">Paling Relevan</option>
                     {allowPriceSort && <option value="price_asc">Harga Terendah</option>}
@@ -613,7 +613,7 @@ export function ProgramExplorerClient({
                   <button
                     type="button"
                     onClick={() => updateParam({ q: null })}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0F2342] hover:border-[#D4A039]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-[#0F2342] hover:border-[#D4A039]"
                   >
                     Pencarian: &ldquo;{searchParams.get("q")}&rdquo;
                     <X className="h-3 w-3 text-slate-400" />
@@ -623,7 +623,7 @@ export function ProgramExplorerClient({
                   <button
                     type="button"
                     onClick={() => updateParam({ academy: null })}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0F2342] hover:border-[#D4A039]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-[#0F2342] hover:border-[#D4A039]"
                   >
                     Academy: {activeAcademy}
                     <X className="h-3 w-3 text-slate-400" />
@@ -633,7 +633,7 @@ export function ProgramExplorerClient({
                   <button
                     type="button"
                     onClick={() => updateParam({ segment: null })}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0F2342] hover:border-[#D4A039]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-[#0F2342] hover:border-[#D4A039]"
                   >
                     Segmen: {activeSegment}
                     <X className="h-3 w-3 text-slate-400" />
@@ -643,7 +643,7 @@ export function ProgramExplorerClient({
                   <button
                     type="button"
                     onClick={() => updateParam({ regulation: null })}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0F2342] hover:border-[#D4A039]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-[#0F2342] hover:border-[#D4A039]"
                   >
                     Regulasi: {activeRegulation}
                     <X className="h-3 w-3 text-slate-400" />
@@ -658,13 +658,13 @@ export function ProgramExplorerClient({
                 <p className="font-sans text-base font-extrabold text-[#0F2342] dark:text-white">
                   Tidak ada program yang sesuai filter Anda
                 </p>
-                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-300">
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-300">
                   Coba gunakan kata kunci lebih umum atau reset filter untuk melihat seluruh program pelatihan.
                 </p>
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-[#102A52] px-5 text-xs font-bold text-white transition hover:bg-[#1B4B8A]"
+                  className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-[#102A52] px-5 text-sm font-bold text-white transition hover:bg-[#1B4B8A]"
                 >
                   Reset Semua Filter
                 </button>
@@ -693,7 +693,7 @@ export function ProgramExplorerClient({
                       type="button"
                       disabled={page <= 1}
                       onClick={() => updateParam({ page: String(page - 1) })}
-                      className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#0F2342] shadow-2xs transition hover:border-[#D4A039] disabled:opacity-45 dark:border-white/15 dark:bg-[#102038] dark:text-white"
+                      className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[#0F2342] shadow-2xs transition hover:border-[#D4A039] disabled:opacity-45 dark:border-white/15 dark:bg-[#102038] dark:text-white"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                       Sebelumnya
@@ -703,7 +703,7 @@ export function ProgramExplorerClient({
                       item === "ellipsis" ? (
                         <span
                           key={`ellipsis-${idx}`}
-                          className="inline-flex h-9 w-8 items-center justify-center text-xs font-bold text-slate-400"
+                          className="inline-flex h-9 w-8 items-center justify-center text-sm font-bold text-slate-400"
                         >
                           &hellip;
                         </span>
@@ -713,7 +713,7 @@ export function ProgramExplorerClient({
                           type="button"
                           onClick={() => updateParam({ page: String(item) })}
                           aria-current={item === page ? "page" : undefined}
-                          className={`inline-flex h-9 min-w-[36px] items-center justify-center rounded-lg border px-2.5 text-xs font-bold transition ${
+                          className={`inline-flex h-11 min-w-[44px] items-center justify-center rounded-lg border px-2.5 text-sm font-bold transition ${
                             item === page
                               ? "border-[#102A52] bg-[#102A52] text-white shadow-xs"
                               : "border-slate-200 bg-white text-[#0F2342] hover:border-[#D4A039] dark:border-white/15 dark:bg-[#102038] dark:text-white"
@@ -728,7 +728,7 @@ export function ProgramExplorerClient({
                       type="button"
                       disabled={page >= totalPages}
                       onClick={() => updateParam({ page: String(page + 1) })}
-                      className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#0F2342] shadow-2xs transition hover:border-[#D4A039] disabled:opacity-45 dark:border-white/15 dark:bg-[#102038] dark:text-white"
+                      className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-[#0F2342] shadow-2xs transition hover:border-[#D4A039] disabled:opacity-45 dark:border-white/15 dark:bg-[#102038] dark:text-white"
                     >
                       Berikutnya
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -757,7 +757,7 @@ export function ProgramExplorerClient({
                   <li key={program.code} className="flex items-center justify-between gap-3 py-3">
                     <Link href={`/program/${encodeURIComponent(program.slug ?? program.code)}`} onClick={() => setSavedOpen(false)} className="min-w-0 break-words text-sm font-semibold hover:underline">
                       {program.title}
-                      {program.title !== program.code && <span className="mt-0.5 block font-mono text-xs text-[var(--text-secondary)]">{program.code}</span>}
+                      {program.title !== program.code && <span className="mt-0.5 block font-mono text-sm text-[var(--text-secondary)]">{program.code}</span>}
                     </Link>
                     <button type="button" aria-label={`Hapus ${program.title} dari tersimpan`} onClick={() => toggleSaved(program)}
                       className="grid h-9 w-9 shrink-0 place-items-center rounded-lg hover:bg-[var(--surface-muted)]">
