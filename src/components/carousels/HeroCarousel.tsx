@@ -60,7 +60,7 @@ const SLIDE_PREVIEW_METRICS: Array<{
     kicker: "Learning Architecture 2027",
     docRef: "KATALOG RESMI HRD & L&D",
     headline: "Dari In-House Tunggal ke Corporate Partnership",
-    meta: "12 Academy · 306 Program · 15 Flagship",
+    meta: "Academy · Program · Flagship",
     highlightValue: "6–21%",
     highlightLabel: "Efisiensi Anggaran Annual Learning Partnership",
     governanceNote: "Silabus 25 elemen terstandar · Laporan evaluasi & sertifikat",
@@ -68,19 +68,19 @@ const SLIDE_PREVIEW_METRICS: Array<{
       {
         code: "SBG",
         name: "Banking Sales & Business Growth",
-        count: "44 program",
+        count: "Lihat program",
         href: "/program?academy=SBG",
       },
       {
         code: "GRC",
         name: "Governance, Risk & Compliance",
-        count: "41 program",
+        count: "Lihat program",
         href: "/program?academy=GRC",
       },
       {
         code: "DTC",
         name: "Digital Banking, AI & Cyber",
-        count: "27 program",
+        count: "Lihat program",
         href: "/program?academy=DTC",
       },
     ],
@@ -326,13 +326,13 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
                     )}
 
                     <Heading className="mt-4 text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[44px] xl:text-[48px]">
-                      {idx === 0 ? (isEn ? "Banking Training & Workforce Competency Development" : "Training Perbankan & Pengembangan Kompetensi SDM Bank") : renderInstitutionalHeadline(slide.titleId)}
+                      {idx === 0 ? (isEn ? "Banking Training & Strategic Workforce Development" : "Mitra Strategis Training Perbankan & Pengembangan SDM Bank") : renderInstitutionalHeadline(slide.titleId)}
                     </Heading>
 
                     <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15.5px]">
                       {isEn && idx === 0
                         ? "In-house training, regulatory readiness and annual learning partnerships for Indonesian banks and financial institutions."
-                        : idx === 0 ? "Solusi in-house training, pengembangan kompetensi berbasis kebutuhan bisnis dan regulasi, serta kemitraan pembelajaran tahunan untuk bank dan LJK." : slide.subtitleId.replace(/\b306\b/g, stats ? String(stats.programs) : "beragam")}
+                        : idx === 0 ? "Bangun kompetensi pegawai, penuhi kebutuhan regulasi, dan tingkatkan kesiapan bisnis melalui in-house training, kertas kerja aplikatif, dan kemitraan pembelajaran tahunan." : slide.subtitleId.replace(/\b306\b/g, stats ? String(stats.programs) : "beragam")}
                     </p>
 
                     <div className="mt-7 flex flex-wrap items-center gap-3 [&>a]:max-w-full">
@@ -348,7 +348,7 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
                           href={idx === 0 ? "/program" : (slide.ctaSecondaryJson?.href ?? "/program")}
                           className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[#0B1F3A] hover:bg-[var(--surface)]"
                         >
-                          {idx === 0 ? (isEn ? "Explore Programs" : "Cari Program") : slide.ctaSecondaryJson?.labelId}
+                          {idx === 0 ? (isEn ? "Explore Programs" : "Cari Program") : slide.ctaSecondaryJson?.labelId.replace(/\b306\b/g, stats ? String(stats.programs) : "beragam")}
                         </Link>
                       )}
                     </div>
@@ -539,7 +539,7 @@ export function HeroCarousel({ slides, stats, academyCounts }: { slides: HeroSli
                         href="/program"
                         className="shrink-0 whitespace-nowrap font-bold text-[#0B1F3A] transition hover:text-[#1B4B8A] dark:text-[#E2C78E]"
                       >
-                        306 Program →
+                        {stats ? `${stats.programs} Program` : "Lihat Program"} →
                       </Link>
                     </div>
                   </div>
