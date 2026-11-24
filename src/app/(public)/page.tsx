@@ -15,6 +15,8 @@ import {
   SegmentTilesSection,
   VerifiedProofSection,
 } from "@/components/home/HomeSections";
+import { QuickInquiry } from "@/components/shared/QuickInquiry";
+import { getServerLocale } from "@/lib/i18n/locale";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SeoFaqSection } from "@/components/seo/SeoLeadSection";
 import { getPublicPriceMode } from "@/lib/auth/price-access";
@@ -89,10 +91,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [home, settings, requestHeaders] = await Promise.all([
+  const [home, settings, requestHeaders, locale] = await Promise.all([
     getHomePageData(),
     getSiteSettings(),
     headers(),
+    getServerLocale(),
   ]);
   const { pricing } = settings;
   const mode = await getPublicPriceMode(pricing);
@@ -108,8 +111,8 @@ export default async function HomePage() {
 
   const academiesJsonLd = buildItemListJsonLd({
     siteUrl,
-    name: "12 Academy Spesialis Pelatihan Perbankan 2027",
-    description: "Daftar 12 Academy pelatihan perbankan dan jasa keuangan RTI Institute.",
+    name: `${home.stats.academies} Academy Spesialis Pelatihan Perbankan 2027`,
+    description: `Daftar ${home.stats.academies} Academy pelatihan perbankan dan jasa keuangan RTI Institute.`,
     path: "/",
     items: home.academies.map((ac) => ({
       name: `${ac.code} — ${ac.nameId}`,
@@ -156,6 +159,7 @@ export default async function HomePage() {
           subtitle="Ringkasan mekanisme in-house training, kustomisasi regulasi OJK/BI, estimasi waktu proposal, dan paket kemitraan tahunan RTI Institute."
           items={homeFaqs}
         />
+        <QuickInquiry isEn={locale === "en"} />
         <FinalCtaSection />
       </>
     ),
@@ -172,8 +176,8 @@ export default async function HomePage() {
             <section aria-label="Informasi untuk HRD dan procurement" className="border-b border-[var(--border-subtle)] bg-[var(--surface-muted)]">
               <div className="mx-auto grid max-w-7xl gap-4 px-4 py-5 sm:grid-cols-3 sm:px-6 lg:px-8">
                 {[
-                  { href: "/trust-center", title: "Trust Center & kurasi trainer", desc: "Kriteria kompetensi, dokumen pengadaan dan privasi." },
-                  { href: "/regulasi", title: "Pemetaan kebutuhan regulasi", desc: "Temukan program sesuai kebutuhan dan konteks institusi." },
+                  { href: "/trust-center", title: "Trust Center & kurasi trainer", desc: "Periksa standar kompetensi, dokumen pengadaan dan privasi." },
+                  { href: "/regulasi", title: "Pemetaan kebutuhan regulasi", desc: "Telusuri rujukan dan checklist training tahunan untuk HRD & Compliance." },
                   { href: "/hrd-planner", title: "Perencanaan training tahunan", desc: "Susun kebutuhan pembelajaran dan estimasi investasi." },
                 ].map((item) => (
                   <Link key={item.href} href={item.href} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--card-bg)] p-4 focus-visible:outline-2 focus-visible:outline-[var(--royal)] hover:border-[var(--royal)]">
