@@ -33,7 +33,7 @@ interface HeaderLink {
 const SERVICE_LINKS: HeaderLink[] = [
   {
     label: "HRD Training Planner (Interaktif)",
-    desc: "Petakan kebutuhan & dapatkan rekomendasi dari 306 program",
+    desc: "Petakan kebutuhan & dapatkan rekomendasi program dari katalog",
     href: "/hrd-planner",
   },
   {
@@ -61,7 +61,7 @@ const SERVICE_LINKS: HeaderLink[] = [
 const PROGRAM_MENU_PATHS = new Set(["/program", "/training-perbankan", "/flagship", "/kalender", "/pathway"]);
 const MOBILE_LINK_CLASS = "flex min-h-[42px] items-center rounded-lg px-3 text-sm font-semibold text-[#0F2342] hover:bg-slate-50 dark:text-white dark:hover:bg-white/5";
 
-type DesktopMenu = "program" | "services";
+type DesktopMenu = "program" | "services" | "resources" | "about";
 
 export function SiteHeader({
   menuItems,
@@ -86,9 +86,13 @@ export function SiteHeader({
     ] : []),
     ...menuItems.filter(({ href }) => href !== "/program" && PROGRAM_MENU_PATHS.has(href)).map(menuLink),
   ];
+  const resourcePaths = new Set(["/insight", "/regulasi", "/hrd-planner", "/dokumen", "/topik"]);
+  const aboutPaths = new Set(["/tentang", "/trainer", "/trust-center"]);
+  const resourceLinks: HeaderLink[] = [{label:"Insight",href:"/insight"},{label:"Regulasi OJK & BI",href:"/regulasi"},{label:"HRD Training Planner",href:"/hrd-planner"},{label:"Dokumen & Katalog",href:"/dokumen"}];
+  const aboutLinks: HeaderLink[] = [{label:"Profil RTI Institute",href:"/tentang"},{label:"Standar Trainer",href:"/trainer"},{label:"Trust Center",href:"/trust-center"}];
   const serviceLinks = [
-    ...SERVICE_LINKS.filter(({ href }) => !menuItems.some((item) => item.href === href)),
-    ...menuItems.filter(({ href }) => !PROGRAM_MENU_PATHS.has(href)).map(menuLink),
+    ...SERVICE_LINKS.filter(({ href }) => !resourcePaths.has(href) && !menuItems.some((item) => item.href === href)),
+    ...menuItems.filter(({ href }) => !PROGRAM_MENU_PATHS.has(href) && !resourcePaths.has(href) && !aboutPaths.has(href) && href !== "/" && href !== "/kontak").map(menuLink),
   ];
 
   function menuLink(item: NavMenuItem): HeaderLink {
@@ -184,7 +188,7 @@ export function SiteHeader({
           </div>
         </Link>
 
-        {/* Center Navigation matching reference: Beranda | Program Training ⌄ | Layanan ⌄ | Tentang Kami | Insight */}
+        {/* Center Navigation matching reference: Beranda | Program ⌄ | Solusi Institusi ⌄ | Tentang Kami | Insight */}
         <nav
           aria-label="Navigasi utama"
           className="hidden h-full items-center gap-1 lg:flex xl:gap-2"
@@ -192,7 +196,7 @@ export function SiteHeader({
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
+            className={`relative inline-flex h-full items-center px-3 text-sm font-semibold transition ${
               pathname === "/"
                 ? "text-[#0F2342] dark:text-white"
                 : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
@@ -204,7 +208,7 @@ export function SiteHeader({
             )}
           </Link>
 
-          {/* Program Training Dropdown */}
+          {/* Program Dropdown */}
           <div
             className="flex h-full items-center"
             {...desktopMenuHandlers("program")}
@@ -214,13 +218,13 @@ export function SiteHeader({
               onClick={() => toggleDesktopMenu("program")}
               aria-expanded={programMenuOpen}
               aria-controls="header-program"
-              className={`relative inline-flex h-full items-center gap-1 px-3 text-[13.5px] font-semibold transition ${
+              className={`relative inline-flex h-full items-center gap-1 px-3 text-sm font-semibold transition ${
                 isProgramActive
                   ? "text-[#0F2342] dark:text-white"
                   : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
               }`}
             >
-              Program Training
+              Program
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${programMenuOpen ? "rotate-180" : ""}`}
               />
@@ -234,7 +238,7 @@ export function SiteHeader({
                 <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xl shadow-[#0F2342]/15 dark:border-white/15 dark:bg-[#0E1E36]">
                   <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-4 dark:border-white/10">
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C89635]">
+                      <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#C89635]">
                         Katalog Program Pelatihan Perbankan 2027
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
@@ -266,10 +270,10 @@ export function SiteHeader({
                           {ac.code}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-[#0F2342] group-hover:text-[#1B4B8A] dark:text-white">
+                          <p className="truncate text-sm font-bold text-[#0F2342] group-hover:text-[#1B4B8A] dark:text-white">
                             {ac.shortName}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="text-[13px] text-slate-500 dark:text-slate-400">
                             {ac.programCount} program
                           </p>
                         </div>
@@ -290,7 +294,7 @@ export function SiteHeader({
             )}
           </div>
 
-          {/* Layanan Dropdown */}
+          {/* Solusi Institusi Dropdown */}
           <div
             className="relative flex h-full items-center"
             {...desktopMenuHandlers("services")}
@@ -300,13 +304,13 @@ export function SiteHeader({
               onClick={() => toggleDesktopMenu("services")}
               aria-expanded={servicesMenuOpen}
               aria-controls="header-services"
-              className={`relative inline-flex h-full items-center gap-1 px-3 text-[13.5px] font-semibold transition ${
+              className={`relative inline-flex h-full items-center gap-1 px-3 text-sm font-semibold transition ${
                 isServiceActive
                   ? "text-[#0F2342] dark:text-white"
                   : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
               }`}
             >
-              Layanan
+              Solusi Institusi
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${servicesMenuOpen ? "rotate-180" : ""}`}
               />
@@ -325,10 +329,10 @@ export function SiteHeader({
                       onClick={() => setDesktopMenu(null)}
                       className="block rounded-xl px-3.5 py-2.5 transition hover:bg-slate-50 dark:hover:bg-white/5"
                     >
-                      <p className="text-xs font-bold text-[#0F2342] dark:text-white">
+                      <p className="text-sm font-bold text-[#0F2342] dark:text-white">
                         {item.label}{item.badge && <span className="ml-2 text-[#936215] dark:text-[#E2C78E]">{item.badge}</span>}
                       </p>
-                      {item.desc && <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{item.desc}</p>}
+                      {item.desc && <p className="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">{item.desc}</p>}
                     </Link>
                   ))}
                 </div>
@@ -336,45 +340,22 @@ export function SiteHeader({
             )}
           </div>
 
-          <Link
-            href="/tentang"
-            aria-current={pathname === "/tentang" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
-              pathname.startsWith("/tentang")
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-            }`}
-          >
-            Tentang Kami
-            {pathname.startsWith("/tentang") && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-            )}
-          </Link>
-
-          <Link
-            href="/insight"
-            aria-current={pathname === "/insight" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
-              isInsightActive
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-            }`}
-          >
-            Insight
-            {isInsightActive && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-            )}
-          </Link>
+          {([{name:"resources", label:"Resources", links:resourceLinks, active:isInsightActive || pathname.startsWith("/hrd-planner") || pathname.startsWith("/dokumen")}, {name:"about", label:"Tentang Kami", links:aboutLinks, active:aboutLinks.some(l=>pathname.startsWith(l.href))}] as const).map(group=>(
+            <div key={group.name} className="relative flex h-full items-center" {...desktopMenuHandlers(group.name)}>
+              <button type="button" aria-expanded={desktopMenu?.name===group.name} aria-controls={"header-"+group.name} onClick={()=>toggleDesktopMenu(group.name)} className={`inline-flex h-full items-center gap-1 px-3 text-sm font-semibold ${group.active?"text-[#0F2342] dark:text-white":"text-[#334663] dark:text-slate-300"}`}>{group.label}<ChevronDown className="h-4 w-4"/></button>
+              {desktopMenu?.name===group.name && <div id={"header-"+group.name} className="absolute right-0 top-full w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-white/15 dark:bg-[#0E1E36]">{group.links.map(item=><Link key={item.href} href={item.href} onClick={()=>setDesktopMenu(null)} className={MOBILE_LINK_CLASS}>{item.label}</Link>)}</div>}
+            </div>
+          ))}
         </nav>
 
-        {/* Right Action Cluster: Search Icon + (Optional Quote Cart when > 0) + Gold Hubungi Kami CTA */}
+        {/* Right Action Cluster: Search Icon + (Optional Quote Cart when > 0) + Gold Konsultasi CTA */}
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           {cartItems.length > 0 && (
             <button
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Daftar penawaran (${cartItems.length} item)`}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/15 dark:bg-white/5 dark:text-white"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D4A039] px-1 text-[10px] font-bold text-[#0F2342]">
@@ -393,16 +374,16 @@ export function SiteHeader({
             aria-label={searchOpen ? "Tutup pencarian program" : "Cari program pelatihan"}
             aria-expanded={searchOpen}
             aria-controls="header-search"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0F2342] transition hover:bg-slate-100 dark:text-white dark:hover:bg-white/10"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#0F2342] transition hover:bg-slate-100 dark:text-white dark:hover:bg-white/10"
           >
             {searchOpen ? <X className="h-4.5 w-4.5" /> : <Search className="h-4.5 w-4.5" />}
           </button>
 
           <Link
-            href="/kontak"
-            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
+            href="/kontak#quick-inquiry"
+            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] px-5 text-sm font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
           >
-            Hubungi Kami
+            Konsultasi
           </Link>
 
           <button
@@ -415,7 +396,7 @@ export function SiteHeader({
             aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             aria-expanded={mobileOpen}
             aria-controls="header-mobile"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#0F2342] lg:hidden dark:border-white/15 dark:text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-[#0F2342] lg:hidden dark:border-white/15 dark:text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
@@ -477,7 +458,7 @@ export function SiteHeader({
             </Link>
             <details className="group">
               <summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none [&::-webkit-details-marker]:hidden`}>
-                Program Training
+                Program
                 <ChevronDown className="h-4 w-4 group-open:rotate-180" />
               </summary>
               <div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">
@@ -495,7 +476,7 @@ export function SiteHeader({
             </details>
             <details className="group">
               <summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none [&::-webkit-details-marker]:hidden`}>
-                Layanan
+                Solusi Institusi
                 <ChevronDown className="h-4 w-4 group-open:rotate-180" />
               </summary>
               <div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">
@@ -507,23 +488,16 @@ export function SiteHeader({
                 ))}
               </div>
             </details>
-            <Link href="/tentang" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
-              aria-current={pathname === "/tentang" ? "page" : undefined}>
-              Tentang Kami
-            </Link>
-            <Link href="/insight" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
-              aria-current={pathname === "/insight" ? "page" : undefined}>
-              Insight
-            </Link>
+            {[{label:"Resources",links:resourceLinks},{label:"Tentang Kami",links:aboutLinks}].map(group=><details key={group.label} className="group"><summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none`}>{group.label}<ChevronDown className="h-4 w-4 group-open:rotate-180"/></summary><div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">{group.links.map(item=><Link key={item.href} href={item.href} onClick={()=>setMobileOpen(false)} className={MOBILE_LINK_CLASS}>{item.label}</Link>)}</div></details>)}
           </nav>
 
           <div className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10">
             <Link
-              href="/kontak"
+              href="/kontak#quick-inquiry"
               onClick={() => setMobileOpen(false)}
               className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] text-sm font-bold text-white"
             >
-              Hubungi Kami
+              Konsultasi
             </Link>
           </div>
         </div>
