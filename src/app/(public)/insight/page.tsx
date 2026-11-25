@@ -118,6 +118,10 @@ export default async function InsightCenterPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div><p className="text-xs font-semibold uppercase tracking-wider text-[var(--royal)]">Planning brief 2027</p><h2 className="mt-2 text-xl font-semibold">Banking Learning Outlook 2027</h2><p className="mt-2 text-sm text-[var(--text-secondary)]">Panduan agenda kompetensi dan checklist perencanaan HRD untuk empat kuartal.</p></div>
+          <Link href="/insight/banking-learning-outlook-2027" className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-[var(--royal)] underline">Baca panduan <ArrowRight className="h-4 w-4" aria-hidden="true"/></Link>
+        </div>
         {/* Pillar Filter Bar */}
         <div className="flex flex-wrap items-center gap-2">
           <Link

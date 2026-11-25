@@ -163,9 +163,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   promoBanner: {
     active: true,
     textId:
-      "Katalog Pelatihan Jasa Keuangan 2027 kini tersedia — 12 Academy, 306 Program, dan 15 Flagship siap untuk perencanaan RBB & kompetensi tahunan.",
+      "Katalog Pelatihan Jasa Keuangan 2027 tersedia untuk perencanaan RBB & kompetensi tahunan.",
     textEn:
-      "2027 Financial Services Learning Catalog is live — 12 Academies, 306 Programs, and 15 Flagships ready for your annual competency plan.",
+      "Explore the 2027 Financial Services Learning Catalog for your annual competency plan.",
     ctaLabelId: "Lihat Harga & Kemitraan",
     ctaHref: "/harga",
   },
