@@ -153,7 +153,7 @@ async function main() {
     const article = INSIGHT_ARTICLES_2027.find((item) => item.status === "PUBLISHED");
     assert.ok(article);
     const publicPages = [
-      "/", "/program", "/tna", "/privasi", "/hrd-planner", "/insight", "/dokumen", "/flagship", "/harga",
+      "/", "/faq", "/program", "/tna", "/privasi", "/hrd-planner", "/insight", "/dokumen", "/flagship", "/harga",
       "/in-house-training-perbankan", "/kalender", "/kontak", "/pathway", "/regulasi", "/request-tema",
       "/solusi-hrd-bank", "/tentang", "/terms", "/trainer", "/training-perbankan",
       `/academy/${academy.slug}`, `/program/${program.slug}`, `/flagship/${flagship.slug}`, `/pathway/${pathway.slug}`,
@@ -328,6 +328,15 @@ async function main() {
     assert.equal(await prisma.adminSession.count({ where: { userId: admin.id } }), 0);
     // Growth release: run only against the disposable acceptance database.
     assert.equal((await request("/trust-center")).status, 200);
+    const landing = await request("/");
+    assert.equal(landing.status, 200);
+    const landingHtml = await landing.text();
+    assert.match(landingHtml.replace(/<[^>]*>/g, ""), /Pelatihan Perbankan\.\s*Kompetensi yang Berdampak\./);
+    assert.match(landingHtml, /href="\/faq"/);
+    assert.match(landingHtml, /href="\/kontak#quick-inquiry"/);
+    const faqPage = await request("/faq");
+    assert.equal(faqPage.status, 200);
+    assert.match(await faqPage.text(), /FAQPage/);
     const checklist = await request("/api/resources/annual-training-checklist");
     assert.equal(checklist.status, 200);
     assert.match(checklist.headers.get("content-type") ?? "", /text\/csv/);
