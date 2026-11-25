@@ -5,6 +5,7 @@ import type { SiteSettings } from "@/lib/cms/settings";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 const CATALOG_LINKS = [
+  { label: "Solusi Industri Jasa Keuangan", href: "/industri" },
   { label: "Training Perbankan", href: "/training-perbankan" },
   { label: "In-House Training Bank", href: "/in-house-training-perbankan" },
   { label: "Katalog Program 2027", href: "/program" },
@@ -35,7 +36,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
 
   const waUrl = buildWhatsAppUrl(
     settings.contact.whatsappNumber,
-    `Halo Tim ${settings.brand.name}, saya ingin berkonsultasi mengenai program training perbankan.`
+    `Halo Tim ${settings.brand.name}, saya ingin berkonsultasi mengenai program pelatihan jasa keuangan.`
   );
 
   return (

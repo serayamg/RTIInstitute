@@ -32,13 +32,13 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: `Solusi Pelatihan Perbankan untuk ${seg.nameId}`,
+    title: `Solusi Pelatihan untuk ${seg.nameId}`,
     description: `${seg.summaryId} Fokus utama: ${seg.dominantNeeds}. Kurikulum in-house & Annual Learning Partnership terkurasi untuk ${seg.nameId}.`,
     canonicalPath: `/solusi/${seg.slug}`,
     keywords: [
       `pelatihan ${seg.nameId}`,
       `training ${seg.nameId}`,
-      "in-house training perbankan",
+      "in-house training jasa keuangan",
       seg.dominantNeeds,
     ],
   });
@@ -109,7 +109,7 @@ export default async function SegmentSolutionPage({
     ]),
     buildServiceJsonLd({
       siteUrl,
-      name: `Solusi Pelatihan Perbankan untuk ${segment.nameId}`,
+      name: `Solusi Pelatihan untuk ${segment.nameId}`,
       description: segment.summaryId,
       path: `/solusi/${segment.slug}`,
       serviceType: "Corporate Financial Services Training",
