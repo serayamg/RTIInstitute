@@ -377,7 +377,7 @@ export function SiteHeader({
               className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#8254c7] px-1 text-[10px] font-bold text-[#0F2342]">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#60349b] px-1 text-[10px] font-bold text-white">
                 {cartItems.length}
               </span>
             </button>
@@ -400,7 +400,7 @@ export function SiteHeader({
 
           <Link
             href="/kontak#quick-inquiry"
-            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-[#60349b] dark:bg-[#c8a8fb] dark:text-[#211537] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
+            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-[#60349b] dark:bg-[#c8a8fb] px-5 text-[13.5px] font-bold text-white dark:text-[#211537] shadow-sm transition hover:brightness-105 sm:inline-flex"
           >
             Konsultasi
           </Link>
@@ -521,7 +521,7 @@ export function SiteHeader({
             <Link
               href="/kontak#quick-inquiry"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#60349b] dark:bg-[#c8a8fb] dark:text-[#211537] text-sm font-bold text-white"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#60349b] dark:bg-[#c8a8fb] text-sm font-bold text-white dark:text-[#211537]"
             >
               Konsultasi
             </Link>
