@@ -21,6 +21,7 @@ const SERVICE_LINKS = [
   { label: "Insight & Resource Center", href: "/insight" },
   { label: "Standar Associate Trainer", href: "/trainer" },
   { label: "Trust Center & Due Diligence", href: "/trust-center" },
+  { label: "Pertanyaan Umum (FAQ)", href: "/faq" },
 ];
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
