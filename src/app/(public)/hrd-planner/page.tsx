@@ -48,6 +48,11 @@ export default async function HrdTrainingPlannerPage() {
         days: true,
         formats: true,
         objectives: true,
+        competencies: true,
+        topics: true,
+        deliverables: true,
+        syllabusJson: true,
+        pathwaySteps: { where: { pathway: { status: "PUBLISHED", deletedAt: null } }, select: { stepOrder: true, pathway: { select: { nameId: true, slug: true } } } },
         isFlagship: true,
         popularityScore: true,
         academy: { select: { code: true, shortName: true } },
@@ -74,6 +79,15 @@ export default async function HrdTrainingPlannerPage() {
     days: Number(p.days),
     formats: p.formats,
     objectives: p.objectives,
+    competencies: p.competencies,
+    topics: p.topics,
+    deliverables: p.deliverables,
+    syllabus: Array.isArray(p.syllabusJson) ? p.syllabusJson.flatMap(s => {
+      if (!s || typeof s !== "object" || Array.isArray(s) || typeof s.title !== "string") return [];
+      const details = Array.isArray(s.subtopics) ? s.subtopics.filter((v): v is string => typeof v === "string").join("; ") : "";
+      return [String(s.day ?? "") + " | " + String(s.timeRange ?? "") + " | " + s.title + (details ? ": " + details : "")];
+    }) : [],
+    pathways: p.pathwaySteps.map(s => ({ name: s.pathway.nameId, slug: s.pathway.slug, order: s.stepOrder })),
     academyCode: p.academy.code,
     academyShortName: p.academy.shortName,
     isFlagship: p.isFlagship,

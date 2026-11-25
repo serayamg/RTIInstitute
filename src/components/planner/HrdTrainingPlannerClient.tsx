@@ -63,11 +63,12 @@ export function HrdTrainingPlannerClient({
   const [customTopicTitle, setCustomTopicTitle] = useState<string>("");
   const [planYear, setPlanYear] = useState(2027);
   const [startMonth, setStartMonth] = useState(4);
+  const [programMonths, setProgramMonths] = useState<Record<string, number>>({});
   const [institutionType, setInstitutionType] = useState("BPD");
   const [branchCount, setBranchCount] = useState(1);
   const [headcount, setHeadcount] = useState(0);
   const selectedPrograms = selectedCodes.map(code => catalog.find(p => p.code === code)).filter((p): p is PlannerProgramInput => Boolean(p));
-  const annualRows = annualPlanRows(selectedPrograms, planYear, startMonth, participants, deliveryMode);
+  const annualRows = annualPlanRows(selectedPrograms, planYear, startMonth, participants, deliveryMode, programMonths);
 
   // Step 3 — PIC & Institutional details (never stored in localStorage)
   const [organization, setOrganization] = useState<string>("");
@@ -756,7 +757,7 @@ export function HrdTrainingPlannerClient({
               </div>
             </div>
           </aside>
-          <div className="lg:col-span-12"><AnnualPlanWorkspace programs={selectedPrograms} year={planYear} startMonth={startMonth} onYear={setPlanYear} onMonth={setStartMonth} participants={participants} deliveryMode={deliveryMode} institutionType={institutionType} headcount={headcount} onUseBudget={setIndicativeBudget} /></div>
+          <div className="lg:col-span-12"><AnnualPlanWorkspace programs={selectedPrograms} year={planYear} startMonth={startMonth} onYear={setPlanYear} onMonth={setStartMonth} months={programMonths} onProgramMonth={(code, month) => setProgramMonths(prev => ({ ...prev, [code]: month }))} participants={participants} deliveryMode={deliveryMode} institutionType={institutionType} headcount={headcount} onUseBudget={setIndicativeBudget} /></div>
         </div>
       )}
 

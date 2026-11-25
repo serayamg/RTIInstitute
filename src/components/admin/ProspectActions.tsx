@@ -16,12 +16,15 @@ const stages: Record<LeadStage, string> = {
   RENEWAL_UPSELL: "Perpanjangan",
 };
 
-export function ProspectActions({ id, stage, showRetry, allowWithdrawal, canClaim = false }: {
+export function ProspectActions({ id, stage, showRetry, allowWithdrawal, canClaim = false, staff = [], canReview = false, canApprove = false }: {
   id: string;
   stage: LeadStage;
   showRetry: boolean;
   allowWithdrawal: boolean;
   canClaim?: boolean;
+  staff?: {id:string;name:string}[];
+  canReview?: boolean;
+  canApprove?: boolean;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -68,6 +71,7 @@ export function ProspectActions({ id, stage, showRetry, allowWithdrawal, canClai
         <button type="submit" className={button} disabled={busy}>Simpan tahap</button>
       </form>
       {canClaim && <button type="button" className={button} disabled={busy} onClick={() => void submit({ action: "claim" }, "Anda menjadi PIC prospek.")}>Ambil sebagai PIC</button>}
+      {canReview && <><form className="flex flex-wrap gap-2 items-end" onSubmit={e=>{e.preventDefault();const data=new FormData(e.currentTarget);void submit({action:"followup",due:data.get("due")},"Jadwal tindak lanjut dicatat.");}}><label className="grid gap-1 text-sm">Tanggal follow-up (WIB)<input className="rti-input" name="due" type="date" required /></label><button className={button} disabled={busy}>Simpan jadwal</button></form>{staff.length>0 && <form className="flex gap-2 items-end" onSubmit={e=>{e.preventDefault();void submit({action:"assign",ownerId:new FormData(e.currentTarget).get("ownerId")},"PIC diperbarui.");}}><label className="grid gap-1 text-sm">Tugaskan PIC<select name="ownerId" className="rti-input" required>{staff.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button className={button} disabled={busy}>Tugaskan</button></form>}<p className="text-xs">Review ruang lingkup RFQ, bukan persetujuan harga atau kontrak. Persetujuan oleh admin lain.</p><button type="button" className={button} disabled={busy} onClick={()=>void submit({action:"review_request"},"Review diajukan.")}>Ajukan review proposal</button>{canApprove && <button type="button" className={button} disabled={busy} onClick={()=>void submit({action:"review_approve"},"Ruang lingkup disetujui.")}>Setujui ruang lingkup</button>}</>}
       {showRetry && (
         <button type="button" className={button} disabled={busy}
           onClick={() => void submit({ action: "requeue" }, "Notifikasi dimasukkan kembali ke antrean.")}>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { annualPlanRows, annualBudget, csvCell, escapeHtml } from "../../src/lib/planner/annual-plan";
+import { buildDraftPdf } from "../../src/lib/planner/draft-pdf";
 import { analyticsPagePath } from "../../src/lib/analytics/events";
 import type { PlannerProgramInput } from "../../src/lib/planner/recommendations";
 const program: PlannerProgramInput = {code:"GRC-1",slug:"grc",titleId:"Risk",taglineId:"Risk",level:"BASIC",days:2,formats:["INHOUSE"],objectives:["Learn"],academyCode:"GRC",academyShortName:"Risk",isFlagship:false,popularityScore:0};
@@ -13,4 +14,9 @@ describe("annual plan", () => {
   it("calculates public fees per participant",()=>expect(annualBudget(annualPlanRows([program],2027,1,10,"PUBLIC"),100,0,"PUBLIC").total).toBe(1000));
   it("handles no programs and protects exports",()=>{expect(annualBudget([],100,0,"INHOUSE").perSeat).toBe(0);expect(csvCell("=1+1")).toBe("\"'=1+1\"");expect(escapeHtml("<script>")).toBe("&lt;script&gt;");});
   it("does not expose raw or administrative routes to analytics",()=>{expect(analyticsPagePath("/program/example")).toBe("/program/detail");expect(analyticsPagePath("/admin/prospek/private")).toBeNull();expect(analyticsPagePath("/hrd-planner?email=test")).toBeNull();});
+});
+
+describe("enterprise annual plan",()=>{
+  it("honors individual scheduling and rejects invalid months",()=>{expect(annualPlanRows([program],2027,4,61,"INHOUSE",{"GRC-1":11})[0]).toMatchObject({period:"2027-11",quarter:4});expect(annualPlanRows([program],2027,4,61,"INHOUSE",{"GRC-1":13})[0].period).toBe("2027-04");});
+  it("writes a valid ASCII PDF structure with escaped literals and xref",()=>{const pdf=buildDraftPdf(["Training (Risk)","Line with \\ slash"]);expect(pdf.startsWith("%PDF-1.4")).toBe(true);expect(pdf).toContain("/Count 2");expect(pdf).toContain("Training \\(Risk\\)");const offset=Number(/startxref\n(\d+)/.exec(pdf)?.[1]);expect(pdf.slice(offset,offset+4)).toBe("xref");expect(pdf).toContain("BUKAN PENAWARAN RESMI");});
 });

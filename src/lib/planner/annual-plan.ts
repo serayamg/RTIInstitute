@@ -3,12 +3,13 @@ import type { PlannerProgramInput } from "./recommendations";
 export interface AnnualRow {
   code: string; title: string; academy: string; period: string; quarter: number; days: number; participants: number; batches: number; objectives: string[];
 }
-export function annualPlanRows(programs: PlannerProgramInput[], year: number, startMonth: number, participants: number, mode: string): AnnualRow[] {
+export function annualPlanRows(programs: PlannerProgramInput[], year: number, startMonth: number, participants: number, mode: string, months: Record<string, number> = {}): AnnualRow[] {
   const count = Math.min(2000, Math.max(1, Math.floor(participants || 1)));
   const start = Math.min(12, Math.max(1, Math.floor(startMonth || 1)));
   const safeYear = Math.min(2100, Math.max(2026, Math.floor(year || 2027)));
   return programs.map((p, i) => {
-    const month = start + Math.floor(i * (13 - start) / Math.max(1, programs.length));
+    const override = months[p.code];
+    const month = Number.isInteger(override) && override >= 1 && override <= 12 ? override : start + Math.floor(i * (13 - start) / Math.max(1, programs.length));
     return { code: p.code, title: p.titleId, academy: p.academyShortName, period: safeYear + "-" + String(month).padStart(2, "0"), quarter: Math.ceil(month / 3), days: p.days, participants: count, batches: mode === "PUBLIC" ? 1 : Math.ceil(count / 30), objectives: p.objectives };
   });
 }

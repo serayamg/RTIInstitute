@@ -10,6 +10,10 @@ const action = z.discriminatedUnion("action", [
   ]) }),
   z.object({ action: z.literal("requeue") }),
   z.object({ action: z.literal("claim") }),
+  z.object({ action: z.literal("assign"), ownerId: z.uuid() }),
+  z.object({ action: z.literal("followup"), due: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }),
+  z.object({ action: z.literal("review_request") }),
+  z.object({ action: z.literal("review_approve") }),
   z.object({ action: z.literal("withdraw") }),
 ]);
 
@@ -28,7 +32,20 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         select: { leadId: true, consentRecordId: true, consent: { select: { revokedAt: true } } },
       });
       if (!submission) return 404;
-      if (fields.action === "claim") {
+      if (["assign","followup","review_request","review_approve"].includes(fields.action) && submission.consent.revokedAt) return 409;
+      if (fields.action === "assign") {
+        if (staff.roleCode !== "SUPER_ADMIN") return 403;
+        const owner = await tx.user.findFirst({where:{id:fields.ownerId,isActive:true,deletedAt:null,role:{code:{in:["SUPER_ADMIN","SALES_AM"]}}},select:{id:true}});
+        if (!owner) return 409;
+        await tx.lead.update({where:{id:submission.leadId},data:{ownerId:owner.id}});
+      } else if (fields.action === "followup") {
+        const due = new Date(fields.due+"T00:00:00+07:00");
+        if (!Number.isFinite(due.getTime()) || new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(due)!==fields.due) return 409;
+      } else if (fields.action === "review_request" || fields.action === "review_approve") {
+        const last = await tx.auditLog.findFirst({where:{entityType:"LEAD",entityId:submission.leadId,action:{in:["PROPOSAL_REVIEW_REQUESTED","PROPOSAL_SCOPE_APPROVED"]}},orderBy:[{createdAt:"desc"},{id:"desc"}],select:{action:true,actorId:true}});
+        if (fields.action === "review_approve" && (staff.roleCode!=="SUPER_ADMIN" || last?.action!=="PROPOSAL_REVIEW_REQUESTED" || last.actorId===staff.userId)) return 409;
+        if (fields.action === "review_request" && last?.action==="PROPOSAL_REVIEW_REQUESTED") return 409;
+      } else if (fields.action === "claim") {
         if (submission.consent.revokedAt) return 409;
         const claimed = await tx.lead.updateMany({ where: { id: submission.leadId, ownerId: null, deletedAt: null }, data: { ownerId: staff.userId } });
         if (!claimed.count) return 409;
@@ -55,17 +72,17 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       await tx.auditLog.create({
         data: {
           actorId: staff.userId,
-          action: fields.action === "claim" ? "PROSPECT_CLAIMED" : fields.action === "stage" ? "PROSPECT_STAGE_CHANGED"
+          action: fields.action === "assign" ? "PROSPECT_ASSIGNED" : fields.action === "followup" ? "PROSPECT_FOLLOWUP_SCHEDULED" : fields.action === "review_request" ? "PROPOSAL_REVIEW_REQUESTED" : fields.action === "review_approve" ? "PROPOSAL_SCOPE_APPROVED" : fields.action === "claim" ? "PROSPECT_CLAIMED" : fields.action === "stage" ? "PROSPECT_STAGE_CHANGED"
             : fields.action === "withdraw" ? "PROSPECT_CONSENT_WITHDRAWN" : "PROSPECT_NOTIFICATION_REQUEUED",
           entityType: "LEAD",
           entityId: submission.leadId,
-          afterJson: fields.action === "stage" ? { stage: fields.stage } : undefined,
+          afterJson: fields.action === "stage" ? { stage: fields.stage } : fields.action === "assign" ? {ownerId:fields.ownerId} : fields.action === "followup" ? {due:fields.due} : undefined,
         },
       });
       return 200;
     }, { isolationLevel: "Serializable" });
     return status === 200 ? NextResponse.json({ ok: true })
-      : NextResponse.json({ error: status === 404 ? "Prospek tidak ditemukan" : "Tindakan tidak lagi tersedia" }, { status });
+      : NextResponse.json({ error: status === 404 ? "Prospek tidak ditemukan" : status === 403 ? "Akses ditolak" : "Tindakan tidak lagi tersedia" }, { status });
   } catch (error) {
     const rejected = requestSecurityResponse(error);
     if (rejected) return rejected;
