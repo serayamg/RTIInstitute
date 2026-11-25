@@ -105,6 +105,7 @@ export default async function PublicLeadsPage({
     <section className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Prospek Masuk &amp; Funnel CRM</h1>
+        <div className="flex flex-wrap gap-4 mt-2"><Link href="/admin/prospek/marketing" className="underline text-sm">Executive marketing dashboard</Link><a href="/api/admin/prospek/export" className="underline text-sm">Ekspor ringkasan CSV</a></div>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
           Ringkasan seluruh pengajuan TNA, RFQ, HRD Training Planner, Request Tema, dan pembukaan harga.
         </p>

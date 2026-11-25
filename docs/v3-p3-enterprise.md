@@ -1,0 +1,7 @@
+# P3 enterprise increment
+- Individual month overrides persist in parent state and transfer into RFQ. Competencies and pathway stages from published program records; matrix is descriptive, not validated individual employee competency assessment.
+- Existing pricing API hook and gate respected. API cap 500 participants; unsupported formats do not receive quotes. Academy subtotals exclude quote-level adjustments.
+- Text-only native PDF, branded cover, published objectives, syllabus/topics, deliverables, indicative price. ASCII font fallback; no logo and no official offer. HTML export remains available.
+- CRM duplicate candidate count, self claim and super-admin staff assignment, follow-up date logged, pipeline history, non-contact summary export (up to 5000), maker/checker RFQ scope review. Does not approve formal quotes or send reminders. No database migration.
+- Server-only GA4 Data API and Search Console read-only service account. Configure RTI_GOOGLE_SERVICE_ACCOUNT_EMAIL, RTI_GOOGLE_PRIVATE_KEY, RTI_GA4_PROPERTY_ID (numeric), RTI_GSC_SITE_URL (sc-domain:rtiinstitute.id or https://rtiinstitute.id/). Enable APIs, grant service account reader access in both properties. Never commit credentials. No external call if unconfigured. Dashboard explicitly reports unavailable, not zero.
+- CI, manual mobile UAT, price gate, PDF inspection, CRM role checks and live credentials validation required. Hostinger deployment depends on Git integration and successful build. No credentials changed.

@@ -27,6 +27,11 @@ export default async function PublicLeadDetails({ params }: { params: Promise<{ 
     data: { action: "PROSPECT_VIEWED", actorId: session.userId, entityType: "LEAD", entityId: submission.lead.id },
   });
   const { consent, lead } = submission;
+  const [history, duplicates, staff] = await Promise.all([
+    prisma.auditLog.findMany({where:{entityType:"LEAD",entityId:lead.id,action:{in:["PROSPECT_STAGE_CHANGED","PROSPECT_CLAIMED","PROSPECT_ASSIGNED","PROSPECT_FOLLOWUP_SCHEDULED","PROPOSAL_REVIEW_REQUESTED","PROPOSAL_SCOPE_APPROVED"]}},orderBy:[{createdAt:"desc"},{id:"desc"}],take:50,select:{id:true,action:true,createdAt:true,afterJson:true,actor:{select:{name:true}}}}),
+    submission.email ? prisma.publicLeadSubmission.count({where:{id:{not:id},email:{equals:submission.email,mode:"insensitive"},lead:{deletedAt:null},consent:{revokedAt:null}}}) : Promise.resolve(0),
+    session.roleCode==="SUPER_ADMIN" ? prisma.user.findMany({where:{isActive:true,deletedAt:null,role:{code:{in:["SUPER_ADMIN","SALES_AM"]}}},select:{id:true,name:true},orderBy:{name:"asc"}}) : Promise.resolve([]),
+  ]);
   const sections = [
     ["Nama", submission.name], ["Jabatan", submission.title], ["Organisasi", submission.organization],
     ["Email", submission.email], ["WhatsApp", submission.whatsapp],
@@ -48,11 +53,13 @@ export default async function PublicLeadDetails({ params }: { params: Promise<{ 
         ))}
       </dl>
       <p className="text-sm">Skor: {lead.score} · PIC: {lead.ownerId === session.userId ? "Anda" : lead.ownerId ? "Staf lain" : "Belum ditugaskan"}</p>
-      <ProspectActions id={id} stage={lead.stage} canClaim={!lead.ownerId && !consent.revokedAt}
+      <ProspectActions id={id} stage={lead.stage} canClaim={!lead.ownerId && !consent.revokedAt} staff={staff} canReview={!consent.revokedAt} canApprove={session.roleCode==="SUPER_ADMIN" && !consent.revokedAt}
         showRetry={lead.notification?.status === "DEAD" && !consent.revokedAt}
         allowWithdrawal={!consent.revokedAt}
       />
       <p className="text-sm">{lead.needSummary}</p>
+      <p className="text-sm">Kandidat duplikasi email: {duplicates}. Verifikasi manual; tidak ada penggabungan otomatis.</p>
+      <section className="rti-card p-4"><h2 className="font-bold">Pipeline &amp; review history</h2><ul className="space-y-2 mt-2 text-sm">{history.map(h=><li key={h.id}>{h.createdAt.toISOString().slice(0,16).replace("T"," ")} UTC · {h.action} · {h.actor?.name ?? "—"} {h.afterJson ? JSON.stringify(h.afterJson) : ""}</li>)}</ul>{!history.length && <p>Belum ada aktivitas.</p>}</section>
       {lead.tnaSubmissions.map((form, index) => (
         <details key={index} className="rti-card p-4">
           <summary className="cursor-pointer text-sm font-semibold">Detail formulir</summary>

@@ -11,6 +11,11 @@ export interface PlannerProgramInput {
   academyShortName: string;
   isFlagship: boolean;
   popularityScore: number;
+  competencies?: string[];
+  topics?: string[];
+  deliverables?: string[];
+  syllabus?: string[];
+  pathways?: { name: string; slug: string; order: number }[];
 }
 
 export interface PlannerCriteria {
