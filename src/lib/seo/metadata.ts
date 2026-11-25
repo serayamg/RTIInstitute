@@ -4,6 +4,13 @@ import { canIndexPublicSite, getPublicSiteOrigin } from "@/lib/seo/publication";
 
 export const DEFAULT_SEO_KEYWORDS = [
   "pelatihan perbankan",
+  "training LJK",
+  "pelatihan multifinance",
+  "pelatihan asuransi",
+  "pelatihan dana pensiun",
+  "training BPR BPRS",
+  "pelatihan DPLK",
+  "training fintech",
   "training perbankan indonesia",
   "in-house training bank",
   "pelatihan SDM perbankan",
@@ -106,7 +113,7 @@ export function buildPageMetadata(options: {
 export function buildRootMetadata(settings: SiteSettings): Metadata {
   const indexed = canIndexPublicSite(settings);
   const siteUrl = resolveSiteUrl(settings);
-  const defaultTitle = `${settings.brand.name} — Pelatihan Perbankan & Strategic Human Capital Partner`;
+  const defaultTitle = `${settings.brand.name} — Pelatihan Jasa Keuangan & Strategic Human Capital Partner`;
   const defaultDescription =
     "Mitra strategis pelatihan in-house, kelas publik, sertifikasi, dan Annual Learning Partnership untuk bank & LJK Indonesia. Academy spesialis, program berbasis regulasi OJK & BI, dan konsultasi kebutuhan pelatihan.";
 

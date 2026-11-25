@@ -48,8 +48,8 @@ const SERVICE_LINKS: HeaderLink[] = [
   },
   {
     label: "Solusi per Segmen Institusi",
-    desc: "Bank Umum, BPD, Bank Syariah, BPR & Lembaga Keuangan",
-    href: "/solusi/bank-umum-bpd",
+    desc: "Bank, BPD, BPR/BPRS, multifinance, asuransi, dana pensiun & LJK",
+    href: "/industri",
   },
   {
     label: "Request Tema Khusus",
@@ -151,7 +151,7 @@ export function SiteHeader({
     pathname.startsWith("/solusi-hrd-bank") ||
     pathname.startsWith("/in-house-training-perbankan") ||
     pathname.startsWith("/tna") ||
-    pathname.startsWith("/solusi") ||
+    pathname.startsWith("/solusi") || pathname.startsWith("/industri") ||
     pathname.startsWith("/request-tema") ||
     pathname.startsWith("/harga") ||
     pathname.startsWith("/dokumen");
@@ -235,7 +235,7 @@ export function SiteHeader({
                   <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-4 dark:border-white/10">
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C89635]">
-                        Katalog Program Pelatihan Perbankan 2027
+                        Katalog Pelatihan Perbankan & Jasa Keuangan 2027
                       </p>
                       <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                         {academies.length} Academy spesialis &middot; {academies.reduce((count, academy) => count + academy.programCount, 0)} program terstruktur &middot; Basic hingga Executive

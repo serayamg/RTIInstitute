@@ -26,14 +26,14 @@ const proofSchema = z.object({ category: z.string().optional(), summary: z.strin
 function getHomeFaqs(stats: { academies: number; programs: number; flagships: number; pathways: number }): FaqSchemaItem[] {
   return [
   {
-    question: "Program pelatihan perbankan apa saja yang tersedia di RTI Institute?",
+    question: "Program pelatihan jasa keuangan apa saja yang tersedia di RTI Institute?",
     answer:
       `RTI Institute menyediakan ${stats.academies} Academy spesialis, ${stats.programs} program terstruktur, ${stats.flagships} Program Flagship, dan ${stats.pathways} Learning Pathway mencakup GRC, Kepatuhan OJK & BI, Digital Banking & AI, Cybersecurity, Credit, Treasury, Sharia Banking, Operations, CX, hingga Leadership.`,
   },
   {
-    question: "Apakah pelatihan bisa diselenggarakan secara In-House dan dikustomisasi sesuai studi kasus bank?",
+    question: "Apakah pelatihan bisa diselenggarakan secara In-House dan dikustomisasi sesuai studi kasus institusi?",
     answer:
-      "Ya. Seluruh program dapat dijalankan secara In-House (kapasitas standar 25–30 peserta per kelas), Online/Live Virtual, Hybrid, maupun Kelas Publik. Materi, studi kasus, dan deliverables disesuaikan dengan profil risiko, segmen institusi (Bank Umum, BPD, Bank Syariah, BPR, Multifinance/LJK), serta target RBB Anda.",
+      "Ya. Seluruh program dapat dijalankan secara In-House (kapasitas standar 25–30 peserta per kelas), Online/Live Virtual, Hybrid, maupun Kelas Publik. Materi, studi kasus, dan deliverables disesuaikan dengan profil risiko, segmen institusi (Bank Umum, BPD, Bank Syariah, BPR/BPRS, Multifinance, Asuransi, DPLK/DPPK, Fintech, Pasar Modal dan LJK lainnya), serta target RBB Anda.",
   },
   {
     question: "Berapa lama proses pengajuan proposal, silabus, dan estimasi biaya untuk HRD/Procurement?",
@@ -48,7 +48,7 @@ function getHomeFaqs(stats: { academies: number; programs: number; flagships: nu
   {
     question: "Apa saja yang termasuk dalam biaya pelatihan in-house dan laporan evaluasi yang diterima HRD?",
     answer:
-      "Biaya standar mencakup trainer praktisi perbankan, kustomisasi materi & studi kasus, modul digital & workbook/template kerja, pre-test & post-test (evaluasi Kirkpatrick Level 1–2), sertifikat resmi, serta laporan pelaksanaan dan rekomendasi tindak lanjut untuk pertanggungjawaban HRD.",
+      "Biaya standar mencakup trainer praktisi jasa keuangan, kustomisasi materi & studi kasus, modul digital & workbook/template kerja, pre-test & post-test (evaluasi Kirkpatrick Level 1–2), sertifikat resmi, serta laporan pelaksanaan dan rekomendasi tindak lanjut untuk pertanggungjawaban HRD.",
   },
   {
     question: "Bagaimana kepatuhan tata kelola data dan privasi klien di RTI Institute?",
@@ -62,11 +62,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const [home, settings] = await Promise.all([getHomePageData(), getSiteSettings()]);
   return buildPageMetadata({
     title:
-      home.seoTitle?.replace(/\b306\b/g, String(home.stats.programs)) ||
-      "Training Perbankan & In-House Training Bank",
+      
+      "Pelatihan Perbankan & Jasa Keuangan",
     description:
-      home.seoDescription?.replace(/\b306\b/g, String(home.stats.programs)) ||
-      `Training perbankan, in-house training bank dan pengembangan kompetensi berbasis regulasi OJK/BI. ${home.stats.programs} program dan Annual Learning Partnership.`,
+      
+      `Pelatihan bank, multifinance, asuransi, dana pensiun dan LJK berbasis kebutuhan bisnis dan regulasi. ${home.stats.programs} program dan Annual Learning Partnership.`,
     canonicalPath: "/",
     brandName: settings.brand.name,
   });
@@ -98,7 +98,7 @@ export default async function HomePage() {
 
   const academiesJsonLd = buildItemListJsonLd({
     siteUrl,
-    name: "Pilihan Academy Pelatihan Perbankan RTI Institute",
+    name: "Pilihan Academy Pelatihan Jasa Keuangan RTI Institute",
     description: "Pilihan Academy dari katalog RTI Institute.",
     path: "/",
     items: featuredAcademies.map((ac) => ({
@@ -117,8 +117,8 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C78E]">Strategic Learning &amp; Human Capital Partner</p>
-            <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Membangun Kompetensi Perbankan. Mendorong Kinerja Institusi.</h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">Pelatihan perbankan dan jasa keuangan berbasis kebutuhan bisnis, regulasi, studi kasus praktis, dan pendampingan implementasi.</p>
+            <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Membangun Kompetensi. Memajukan Industri Jasa Keuangan.</h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">Mitra pengembangan kompetensi bagi bank, BPD, BPR/BPRS, multifinance, asuransi, dana pensiun, fintech, pasar modal, dan LJK lainnya.</p>
             {hero?.badgeId && <p className="mt-3 text-sm text-[#E2C78E]">{hero.badgeId}</p>}
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/kontak#quick-inquiry" className="inline-flex min-h-12 items-center rounded-lg bg-[#E2C78E] px-5 font-bold text-[#211537] hover:bg-white">Konsultasi Kebutuhan Pelatihan</Link>
@@ -147,7 +147,7 @@ export default async function HomePage() {
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {home.segments.slice(0, 6).map((s) => <Link key={s.slug} href={`/solusi/${s.slug}`} className={card}><h3 className="font-semibold text-[var(--text-primary)]">{s.nameId}</h3><span className="mt-2 block text-sm text-[var(--text-secondary)]">{s.examplesText}</span></Link>)}
         </div>
-        <Link href="/solusi-hrd-bank" className={link}>Jelajahi solusi HRD dan Corporate University →</Link>
+        <Link href="/industri" className={link}>Lihat semua industri jasa keuangan →</Link>
       </section>
     ),
     ACADEMY_CAROUSEL: (
@@ -182,7 +182,7 @@ export default async function HomePage() {
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {home.hotTopics.slice(0, 3).map((topic) => <Link key={topic.slug} href={`/topik/${topic.slug}`} className={card}><h3 className="font-semibold text-[var(--text-primary)]">{topic.titleId}</h3><p className={description}>Pelajari topik dan program terkait.</p></Link>)}
         </div>
-        <Link href="/insight" className={link}>Jelajahi Banking Insights →</Link>
+        <Link href="/insight" className={link}>Jelajahi Financial Services Insights →</Link>
       </section>
     ),
     PARTNERSHIP_LADDER: (
@@ -198,7 +198,7 @@ export default async function HomePage() {
       <section className={section}>
         <h2 className={heading}>Mengapa RTI Institute?</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {["Kurasi praktisi perbankan", "Kurikulum berbasis kebutuhan institusi", "Studi kasus dan praktik", "Evaluasi dan deliverables"].map((label) => <p key={label} className={card}>{label}</p>)}
+          {["Kurasi praktisi jasa keuangan", "Kurikulum berbasis kebutuhan institusi", "Studi kasus dan praktik", "Evaluasi dan deliverables"].map((label) => <p key={label} className={card}>{label}</p>)}
         </div>
         <Link href="/trust-center" className={link}>Lihat standar mutu dan Trust Center →</Link>
         <VerifiedProofSection proofs={home.verifiedProofs.slice(0, 3).flatMap(({ id, type, title, contentJson }) => {
