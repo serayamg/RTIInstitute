@@ -40,9 +40,9 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
   );
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white pb-24 text-[#0F2342] lg:pb-8 dark:border-white/10 dark:bg-[#091527] dark:text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+    <footer className="border-t border-slate-200/80 bg-[#faf9fc] pb-24 text-[#211537] lg:pb-8 dark:border-white/10 dark:bg-[#091527] dark:text-white">
+      <div className="mx-auto max-w-7xl px-5 py-9 sm:px-8 lg:px-10">
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand Identity + Direct Lead CTA */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3.5">
@@ -71,7 +71,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
             <div className="mt-5 flex flex-wrap gap-2.5">
               <Link
                 href="/tna?tab=rfq"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#60349b] px-4 text-xs font-bold text-white transition hover:bg-[#1B4B8A] dark:bg-[#D4B474] dark:text-[#071528]"
               >
                 Ajukan Penawaran (RFQ)
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -90,7 +90,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
 
           {/* Column 2: Katalog & Program */}
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-sm font-extrabold text-[#0F2342] dark:text-white">
+            <h3 className="font-sans text-sm font-semibold text-[#0F2342] dark:text-white">
               Katalog 2027
             </h3>
             <ul className="mt-3.5 space-y-2 text-[13px] font-medium text-[#334663] dark:text-slate-300">
@@ -100,9 +100,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                     href={item.href}
                     className="inline-flex items-center gap-2 transition hover:text-[#C89635]"
                   >
-                    <span aria-hidden="true" className="text-[10px] text-[#0F2342] dark:text-[#D4A039]">
-                      &#9656;
-                    </span>
+                    
                     {item.label}
                   </Link>
                 </li>
@@ -122,9 +120,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                     href={item.href}
                     className="inline-flex items-center gap-2 transition hover:text-[#C89635]"
                   >
-                    <span aria-hidden="true" className="text-[10px] text-[#0F2342] dark:text-[#D4A039]">
-                      &#9656;
-                    </span>
+                    
                     {item.label}
                   </Link>
                 </li>
@@ -173,7 +169,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
         </div>
 
         {/* Clean subtle copyright hairline */}
-        <div className="mt-10 flex flex-col gap-2 border-t border-slate-100 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:text-slate-400">
+        <div className="mt-7 flex flex-col gap-2 border-t border-slate-100 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:text-slate-400">
           <p>
             &copy; {new Date().getFullYear()} {settings.brand.name} ({settings.brand.legalName}). Seluruh hak cipta dilindungi.
           </p>
