@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { z } from "zod";
+import { getHomePageData } from "@/lib/catalog/queries";
+import { VerifiedProofSection } from "@/components/home/HomeSections";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -17,7 +20,14 @@ const sections = [
   { title: "Penawaran resmi & persetujuan", text: "Sampaikan kebutuhan, anggaran, dan persyaratan procurement untuk mendapatkan ruang lingkup dan penawaran yang dapat ditinjau institusi.", href: "/tna?tab=rfq", label: "Ajukan RFQ resmi" },
 ];
 
-export default function TrustCenterPage() {
+export default async function TrustCenterPage() {
+  const home = await getHomePageData();
+  const schema = z.object({ category: z.string().optional(), summary: z.string().optional() });
+  const proofs = home.verifiedProofs.flatMap(({id,type,title,contentJson}) => {
+    if (type === "TESTIMONIAL" || type === "CLIENT_LOGO") return [];
+    const parsed = schema.safeParse(contentJson);
+    return parsed.success ? [{id,type,title,contentJson:{category:parsed.data.category ?? "",summary:parsed.data.summary ?? ""}}] : [];
+  });
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <p className="text-xs font-bold uppercase tracking-wider text-[var(--royal)]">HRD & Procurement</p>
@@ -32,6 +42,7 @@ export default function TrustCenterPage() {
           </article>
         ))}
       </div>
+      <VerifiedProofSection proofs={proofs} />
       <div className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-6">
         <h2 className="text-xl font-bold">Membutuhkan bukti atau dokumen tambahan?</h2>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">Sampaikan kebutuhan verifikasi institusi Anda. Ketersediaan dan hak pengungkapan dokumen akan dikonfirmasi oleh tim RTI Institute.</p>
