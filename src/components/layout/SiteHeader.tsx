@@ -162,7 +162,7 @@ export function SiteHeader({
     pathname.startsWith("/topik");
 
   return (
-    <header onKeyDown={handleEscape} className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/96 backdrop-blur-md dark:border-white/10 dark:bg-[#091527]/96">
+    <header onKeyDown={handleEscape} className="sticky top-0 z-50 border-b border-[#e8e3ee] bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#091527]/96">
       <div className="relative mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Lockup matching reference: Hexagonal emblem + RTI Institute + People • Competency • Performance */}
         <Link href="/" onClick={() => setMobileOpen(false)} className="group flex min-w-0 items-center gap-2 sm:gap-3">
@@ -200,7 +200,7 @@ export function SiteHeader({
           >
             Beranda
             {pathname === "/" && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#8254c7]" />
             )}
           </Link>
 
@@ -225,7 +225,7 @@ export function SiteHeader({
                 className={`h-3.5 w-3.5 transition-transform ${programMenuOpen ? "rotate-180" : ""}`}
               />
               {isProgramActive && (
-                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#8254c7]" />
               )}
             </button>
 
@@ -311,7 +311,7 @@ export function SiteHeader({
                 className={`h-3.5 w-3.5 transition-transform ${servicesMenuOpen ? "rotate-180" : ""}`}
               />
               {isServiceActive && (
-                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+                <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#8254c7]" />
               )}
             </button>
 
@@ -347,7 +347,7 @@ export function SiteHeader({
           >
             Tentang Kami
             {pathname.startsWith("/tentang") && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#8254c7]" />
             )}
           </Link>
 
@@ -362,12 +362,12 @@ export function SiteHeader({
           >
             Insight
             {isInsightActive && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
+              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#8254c7]" />
             )}
           </Link>
         </nav>
 
-        {/* Right Action Cluster: Search Icon + (Optional Quote Cart when > 0) + Gold Hubungi Kami CTA */}
+        {/* Right Action Cluster: Search Icon + (Optional Quote Cart when > 0) + Gold Konsultasi CTA */}
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           {cartItems.length > 0 && (
             <button
@@ -377,7 +377,7 @@ export function SiteHeader({
               className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2342] transition hover:border-[#D4A039] dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D4A039] px-1 text-[10px] font-bold text-[#0F2342]">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#8254c7] px-1 text-[10px] font-bold text-[#0F2342]">
                 {cartItems.length}
               </span>
             </button>
@@ -399,10 +399,10 @@ export function SiteHeader({
           </button>
 
           <Link
-            href="/kontak"
-            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
+            href="/kontak#quick-inquiry"
+            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-[#60349b] dark:bg-[#c8a8fb] dark:text-[#211537] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
           >
-            Hubungi Kami
+            Konsultasi
           </Link>
 
           <button
@@ -519,11 +519,11 @@ export function SiteHeader({
 
           <div className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10">
             <Link
-              href="/kontak"
+              href="/kontak#quick-inquiry"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] text-sm font-bold text-white"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#60349b] dark:bg-[#c8a8fb] dark:text-[#211537] text-sm font-bold text-white"
             >
-              Hubungi Kami
+              Konsultasi
             </Link>
           </div>
         </div>
