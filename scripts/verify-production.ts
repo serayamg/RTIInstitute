@@ -331,7 +331,7 @@ async function main() {
     const landing = await request("/");
     assert.equal(landing.status, 200);
     const landingHtml = await landing.text();
-    assert.match(landingHtml, /Pelatihan Perbankan\. Kompetensi yang Berdampak\./);
+    assert.match(landingHtml.replace(/<[^>]*>/g, ""), /Pelatihan Perbankan\.\s*Kompetensi yang Berdampak\./);
     assert.match(landingHtml, /href="\/faq"/);
     assert.match(landingHtml, /href="\/kontak#quick-inquiry"/);
     const faqPage = await request("/faq");
