@@ -19,6 +19,7 @@ const SERVICE_LINKS = [
   { label: "Harga & Annual Partnership", href: "/harga" },
   { label: "Formulir TNA & RFQ Resmi", href: "/tna" },
   { label: "Insight & Resource Center", href: "/insight" },
+  { label: "Banking Learning Outlook 2027", href: "/insight/banking-learning-outlook-2027" },
   { label: "Standar Associate Trainer", href: "/trainer" },
   { label: "Trust Center & Due Diligence", href: "/trust-center" },
 ];

@@ -47,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/kalender`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
     { url: `${base}/pathway`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
     { url: `${base}/regulasi`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.88 },
+    { url: `${base}/insight/banking-learning-outlook-2027`, lastModified: new Date("2026-11-25T00:00:00Z"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/insight`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.88 },
     { url: `${base}/trust-center`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/trainer`, lastModified: latestCatalogUpdate, changeFrequency: "monthly", priority: 0.82 },
