@@ -519,12 +519,14 @@ export default async function TrainingPerbankanPage() {
         />
       </section>
 
+      <div id="faq" className="scroll-mt-24">
       <SeoFaqSection
         title="Pertanyaan Umum tentang Layanan Training Perbankan RTI Institute"
         items={allFaqs}
         ctaHref="/hrd-planner"
         ctaLabel="Buka HRD Training Planner"
       />
+      </div>
     </div>
   );
 }
