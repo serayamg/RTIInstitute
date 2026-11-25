@@ -17,3 +17,5 @@ export async function searchReport():Promise<MetricResult>{
   const site=process.env.RTI_GSC_SITE_URL?.trim();if(!site||!["sc-domain:rtiinstitute.id","https://rtiinstitute.id/"].includes(site))return {status:"not_configured"};
   try {const access=await token("https://www.googleapis.com/auth/webmasters.readonly");if(!access)return {status:"not_configured"};const date=(n:number)=>new Date(Date.now()-n*86400000).toISOString().slice(0,10);const response=await fetch("https://www.googleapis.com/webmasters/v3/sites/"+encodeURIComponent(site)+"/searchAnalytics/query",{method:"POST",headers:{Authorization:"Bearer "+access,"Content-Type":"application/json"},body:JSON.stringify({startDate:date(30),endDate:date(3),type:"web",rowLimit:1}),cache:"no-store",signal:AbortSignal.timeout(8000)});if(!response.ok)return unavailable;const data=await response.json();const row=data.rows?.[0];return {status:"ok",metrics:{clicks:Number(row?.clicks??0),impressions:Number(row?.impressions??0),ctrPercent:Number(row?.ctr??0)*100,position:Number(row?.position??0)}};}catch{return unavailable;}
 }
+
+export function reportingWindowStart(): Date { return new Date(Date.now() - 28 * 86400000); }
