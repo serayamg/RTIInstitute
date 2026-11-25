@@ -184,27 +184,12 @@ export function SiteHeader({
           </div>
         </Link>
 
-        {/* Center Navigation matching reference: Beranda | Program Training ⌄ | Layanan ⌄ | Tentang Kami | Insight */}
+        {/* Center Navigation matching reference: Beranda | Program Pelatihan ⌄ | Layanan ⌄ | Tentang Kami | Insight */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden h-full items-center gap-1 lg:flex xl:gap-2"
+          className="hidden h-full items-center gap-0 xl:flex"
         >
-          <Link
-            href="/"
-            aria-current={pathname === "/" ? "page" : undefined}
-            className={`relative inline-flex h-full items-center px-3 text-[13.5px] font-semibold transition ${
-              pathname === "/"
-                ? "text-[#0F2342] dark:text-white"
-                : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
-            }`}
-          >
-            Beranda
-            {pathname === "/" && (
-              <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
-            )}
-          </Link>
-
-          {/* Program Training Dropdown */}
+          {/* Program Pelatihan Dropdown */}
           <div
             className="flex h-full items-center"
             {...desktopMenuHandlers("program")}
@@ -220,7 +205,7 @@ export function SiteHeader({
                   : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
               }`}
             >
-              Program Training
+              Program Pelatihan
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${programMenuOpen ? "rotate-180" : ""}`}
               />
@@ -306,7 +291,7 @@ export function SiteHeader({
                   : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
               }`}
             >
-              Layanan
+              Solusi Institusi
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${servicesMenuOpen ? "rotate-180" : ""}`}
               />
@@ -336,6 +321,8 @@ export function SiteHeader({
             )}
           </div>
 
+          <Link href="/hrd-planner" aria-current={pathname === "/hrd-planner" ? "page" : undefined} className="inline-flex h-full items-center whitespace-nowrap px-2 text-[13px] font-semibold text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white">HRD Solutions</Link>
+
           <Link
             href="/tentang"
             aria-current={pathname === "/tentang" ? "page" : undefined}
@@ -360,14 +347,14 @@ export function SiteHeader({
                 : "text-[#334663] hover:text-[#0F2342] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
-            Insight
+            Insights
             {isInsightActive && (
               <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#D4A039]" />
             )}
           </Link>
         </nav>
 
-        {/* Right Action Cluster: Search Icon + (Optional Quote Cart when > 0) + Gold Hubungi Kami CTA */}
+        {/* Right Action Cluster: Search Icon + (Optional Quote Cart when > 0) + Gold Konsultasi Pelatihan CTA */}
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           {cartItems.length > 0 && (
             <button
@@ -400,9 +387,9 @@ export function SiteHeader({
 
           <Link
             href="/kontak"
-            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] px-5 text-[13.5px] font-bold text-white shadow-sm transition hover:brightness-105 sm:inline-flex"
+            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-lg bg-[#E2C78E] px-3 text-[13px] font-bold text-[#211537] shadow-sm transition hover:brightness-105 sm:inline-flex"
           >
-            Hubungi Kami
+            Konsultasi Pelatihan
           </Link>
 
           <button
@@ -415,7 +402,7 @@ export function SiteHeader({
             aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             aria-expanded={mobileOpen}
             aria-controls="header-mobile"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#0F2342] lg:hidden dark:border-white/15 dark:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#0F2342] xl:hidden dark:border-white/15 dark:text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
@@ -453,7 +440,7 @@ export function SiteHeader({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div id="header-mobile" className="max-h-[calc(100dvh-130px)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 py-4 shadow-xl lg:hidden dark:border-white/10 dark:bg-[#0E1E36]">
+        <div id="header-mobile" className="max-h-[calc(100dvh-130px)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 py-4 shadow-xl xl:hidden dark:border-white/10 dark:bg-[#0E1E36]">
           <form onSubmit={handleSearchSubmit} className="mb-3 flex items-center gap-2">
             <input
               type="search"
@@ -472,12 +459,9 @@ export function SiteHeader({
           </form>
 
           <nav aria-label="Navigasi utama mobile" className="grid gap-1">
-            <Link href="/" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS} aria-current={pathname === "/" ? "page" : undefined}>
-              Beranda
-            </Link>
             <details className="group">
               <summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none [&::-webkit-details-marker]:hidden`}>
-                Program Training
+                Program Pelatihan
                 <ChevronDown className="h-4 w-4 group-open:rotate-180" />
               </summary>
               <div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">
@@ -495,7 +479,7 @@ export function SiteHeader({
             </details>
             <details className="group">
               <summary className={`${MOBILE_LINK_CLASS} cursor-pointer justify-between list-none [&::-webkit-details-marker]:hidden`}>
-                Layanan
+                Solusi Institusi
                 <ChevronDown className="h-4 w-4 group-open:rotate-180" />
               </summary>
               <div className="ml-3 border-l border-slate-200 pl-2 dark:border-white/10">
@@ -507,13 +491,14 @@ export function SiteHeader({
                 ))}
               </div>
             </details>
+            <Link href="/hrd-planner" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS} aria-current={pathname === "/hrd-planner" ? "page" : undefined}>HRD Solutions</Link>
             <Link href="/tentang" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
               aria-current={pathname === "/tentang" ? "page" : undefined}>
               Tentang Kami
             </Link>
             <Link href="/insight" onClick={() => setMobileOpen(false)} className={MOBILE_LINK_CLASS}
               aria-current={pathname === "/insight" ? "page" : undefined}>
-              Insight
+              Insights
             </Link>
           </nav>
 
@@ -521,9 +506,9 @@ export function SiteHeader({
             <Link
               href="/kontak"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#DFB252] via-[#CEA041] to-[#BC8B2E] text-sm font-bold text-white"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#E2C78E] text-sm font-bold text-[#211537]"
             >
-              Hubungi Kami
+              Konsultasi Pelatihan
             </Link>
           </div>
         </div>

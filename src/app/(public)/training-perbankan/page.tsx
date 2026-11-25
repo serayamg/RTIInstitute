@@ -14,6 +14,8 @@ import {
   Target,
 } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
+import { getHomeFaqs } from "@/lib/seo/home-faqs";
+import { getHomePageData } from "@/lib/catalog/queries";
 import { getSiteSettings } from "@/lib/cms/settings";
 import { FIVE_PRIORITY_ANNUAL_PROGRAMS } from "@/lib/catalog/mandatory-training";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -31,7 +33,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Training Perbankan & Pelatihan Karyawan Bank 2027 (In-House & Publik)",
   description:
-    "Penyedia training perbankan & pengembangan SDM bank terstruktur: 12 Academy, 306 program berbasis regulasi OJK & BI, 15 Flagship, In-House & Annual Learning Partnership.",
+    "Penyedia training perbankan & pengembangan SDM bank terstruktur: Academy dan program berbasis regulasi OJK & BI, program flagship, In-House & Annual Learning Partnership.",
   canonicalPath: "/training-perbankan",
   keywords: [
     "training perbankan",
@@ -88,7 +90,7 @@ const HRD_BUYING_ANSWERS = [
 ];
 
 export default async function TrainingPerbankanPage() {
-  const [academies, flagships, segments, programCount, priorityPrograms, settings, requestHeaders] = await Promise.all([
+  const [academies, flagships, segments, programCount, priorityPrograms, settings, requestHeaders, home] = await Promise.all([
     prisma.academy.findMany({
       where: { status: "PUBLISHED", deletedAt: null },
       orderBy: { sortOrder: "asc" },
@@ -116,12 +118,14 @@ export default async function TrainingPerbankanPage() {
     }),
     getSiteSettings(),
     headers(),
+    getHomePageData(),
   ]);
   const priorityProgByCode = new Map(priorityPrograms.map((p) => [p.code, p]));
 
   const siteUrl = resolveSiteUrl(settings);
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
 
+  const allFaqs = [...TRAINING_PERBANKAN_FAQS.map(f => ({ ...f, answer: f.answer.replace(/\b306\b/g, String(programCount)) })), ...getHomeFaqs(home.stats)];
   const schemas = [
     buildBreadcrumbJsonLd(siteUrl, [
       { name: "Beranda", path: "/" },
@@ -131,7 +135,7 @@ export default async function TrainingPerbankanPage() {
       siteUrl,
       name: "Jasa Training Perbankan & Pengembangan SDM Bank — RTI Institute",
       description:
-        "Layanan pelatihan perbankan terstruktur lintas 12 Academy dan 306 program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.",
+        `Layanan pelatihan perbankan terstruktur lintas ${academies.length} Academy dan ${programCount} program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.`,
       path: "/training-perbankan",
       serviceType: "Banking Corporate Training & Human Capital Development",
       providerName: settings.brand.name,
@@ -148,7 +152,7 @@ export default async function TrainingPerbankanPage() {
         description: a.focusId,
       })),
     }),
-    buildFaqJsonLd(TRAINING_PERBANKAN_FAQS),
+    buildFaqJsonLd(allFaqs),
   ];
 
   return (
@@ -515,12 +519,14 @@ export default async function TrainingPerbankanPage() {
         />
       </section>
 
+      <div id="faq" className="scroll-mt-24">
       <SeoFaqSection
         title="Pertanyaan Umum tentang Layanan Training Perbankan RTI Institute"
-        items={TRAINING_PERBANKAN_FAQS}
+        items={allFaqs}
         ctaHref="/hrd-planner"
         ctaLabel="Buka HRD Training Planner"
       />
+      </div>
     </div>
   );
 }
