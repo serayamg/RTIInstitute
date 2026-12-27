@@ -1,4 +1,13 @@
 import nodemailer from "nodemailer";
+import { z } from "zod";
+
+// Password reset messages must target exactly one validated mailbox.
+const plainMailbox = z.string().max(254).email();
+
+function isPlainMailbox(value: unknown): value is string {
+  return typeof value === "string" && value === value.trim() &&
+    plainMailbox.safeParse(value).success;
+}
 
 export function assertSmtpConfigured() {
   const host = process.env.SMTP_HOST;
@@ -12,9 +21,9 @@ export function assertSmtpConfigured() {
     host !== "smtp.hostinger.com" ||
     ![465, 587].includes(port) ||
     secure !== (port === 465) ||
-    !user ||
+    !isPlainMailbox(user) ||
     !pass ||
-    !from ||
+    !isPlainMailbox(from) ||
     from.toLowerCase() !== user.toLowerCase()
   ) {
     throw new Error("SMTP_CONFIGURATION_INVALID");
@@ -24,6 +33,10 @@ export function assertSmtpConfigured() {
 }
 
 export async function sendAdminPasswordResetEmail(to: string, resetUrl: string): Promise<void> {
+  if (!isPlainMailbox(to)) {
+    throw new Error("SMTP_RECIPIENT_INVALID");
+  }
+
   const transporter = nodemailer.createTransport({
     ...assertSmtpConfigured(),
     requireTLS: true,
@@ -38,7 +51,8 @@ export async function sendAdminPasswordResetEmail(to: string, resetUrl: string):
   try {
     await transporter.sendMail({
       from: { name: "RTI Institute Admin", address: process.env.SMTP_FROM! },
-      to,
+      to: { name: "", address: to },
+      envelope: { from: process.env.SMTP_FROM!, to: [to] },
       subject: "Reset password Admin RTI Institute",
       text: [
         "Kami menerima permintaan untuk mengatur ulang kata sandi akun Admin RTI Institute.",
