@@ -8,6 +8,14 @@ describe("SMTP transport security configuration", () => {
     vi.unstubAllEnvs();
   });
 
+  it("rejects a malformed recipient before creating a transport", async () => {
+    const createTransport = vi.spyOn(nodemailer, "createTransport");
+    await expect(
+      sendAdminPasswordResetEmail("not-an-email", "https://example.invalid/reset#token=test"),
+    ).rejects.toThrow("SMTP_RECIPIENT_INVALID");
+    expect(createTransport).not.toHaveBeenCalled();
+  });
+
   it.each([[465, true], [587, false]] as const)(
     "uses explicit SMTP options and enforces transport security on port %i",
     async (port, secure) => {
