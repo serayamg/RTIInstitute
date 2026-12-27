@@ -26,6 +26,9 @@ export function assertSmtpConfigured() {
 export async function sendAdminPasswordResetEmail(to: string, resetUrl: string): Promise<void> {
   const transporter = nodemailer.createTransport({
     ...assertSmtpConfigured(),
+    requireTLS: true,
+    disableFileAccess: true,
+    disableUrlAccess: true,
     connectionTimeout: 10_000,
     greetingTimeout: 10_000,
     socketTimeout: 15_000,
