@@ -61,8 +61,8 @@ function getHomeFaqs(stats: { academies: number; programs: number; flagships: nu
 export async function generateMetadata(): Promise<Metadata> {
   const [home, settings] = await Promise.all([getHomePageData(), getSiteSettings()]);
   return buildPageMetadata({
-    title: "Training Perbankan & LJK Indonesia",
-    description: `RTI Institute menyediakan ${home.stats.programs} program training perbankan dan LJK, in-house training, GRC, audit, cybersecurity, serta pengembangan kompetensi SDM.`,
+    title: "Provider Training Perbankan & LJK Indonesia",
+    description: `RTI Institute adalah penyedia training perbankan dan lembaga jasa keuangan (LJK). Jelajahi ${home.stats.programs} program, in-house training, dan konsultasi HRD.`,
     canonicalPath: "/",
     brandName: settings.brand.name,
   });
@@ -113,8 +113,8 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C78E]">RTI Institute — Strategic Learning &amp; Human Capital Partner</p>
-            <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Membangun Kompetensi Perbankan &amp; LJK. Mendorong Kinerja Institusi.</h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">Pelatihan perbankan dan jasa keuangan berbasis kebutuhan bisnis, regulasi, studi kasus praktis, dan pendampingan implementasi.</p>
+            <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Mitra Training Perbankan &amp; Lembaga Jasa Keuangan</h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200">RTI Institute membantu bank dan lembaga jasa keuangan mengembangkan kompetensi SDM melalui pelatihan in-house, kelas publik, studi kasus praktis, dan pendampingan implementasi.</p>
             {hero?.badgeId && <p className="mt-3 text-sm text-[#E2C78E]">{hero.badgeId}</p>}
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/kontak#quick-inquiry" className="inline-flex min-h-12 items-center rounded-lg bg-[#E2C78E] px-5 font-bold text-[#211537] hover:bg-white">Konsultasi Kebutuhan Pelatihan</Link>
@@ -143,7 +143,12 @@ export default async function HomePage() {
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {home.segments.slice(0, 6).map((s) => <Link key={s.slug} href={`/solusi/${s.slug}`} className={card}><h3 className="font-semibold text-[var(--text-primary)]">{s.nameId}</h3><span className="mt-2 block text-sm text-[var(--text-secondary)]">{s.examplesText}</span></Link>)}
         </div>
-        <Link href="/solusi-hrd-bank" className={link}>Jelajahi solusi HRD dan Corporate University →</Link>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+          <Link href="/training-perbankan" className={link}>Training perbankan →</Link>
+          <Link href="/training-lembaga-jasa-keuangan" className={link}>Pelatihan lembaga jasa keuangan →</Link>
+          <Link href="/in-house-training-perbankan" className={link}>In-house training bank →</Link>
+          <Link href="/solusi-hrd-bank" className={link}>Solusi HRD dan Corporate University →</Link>
+        </div>
       </section>
     ),
     ACADEMY_CAROUSEL: (

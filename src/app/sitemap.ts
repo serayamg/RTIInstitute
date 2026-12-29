@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 1.0 },
     { url: `${base}/training-perbankan`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.96 },
+    { url: `${base}/training-lembaga-jasa-keuangan`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/in-house-training-perbankan`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/solusi-hrd-bank`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.94 },
     { url: `${base}/hrd-planner`, lastModified: latestCatalogUpdate, changeFrequency: "weekly", priority: 0.94 },
