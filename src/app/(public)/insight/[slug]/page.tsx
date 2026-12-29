@@ -127,6 +127,28 @@ export default async function InsightArticlePage({
       <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <article className="space-y-7 lg:col-span-8">
+            {article.video && (
+              <section aria-labelledby="insight-video-title" className="rti-card overflow-hidden border-[#A8843E]/35 p-5 sm:p-6">
+                <p className="text-xs font-semibold text-[var(--text-secondary)]">
+                  Video edukasi · {article.video.durationLabel}
+                </p>
+                <h2 id="insight-video-title" className="mt-2 text-xl font-bold leading-snug text-[var(--text-primary)]">
+                  {article.video.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Pahami lima risiko keamanan siber dalam video singkat, lalu lanjutkan membaca panduan di bawah ini.
+                </p>
+                <a
+                  href={`https://www.youtube.com/shorts/${article.video.youtubeId}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1B4B8A] focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  Tonton di YouTube (tab baru) <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </section>
+            )}
+
             {/* Key Takeaways Box */}
             <div className="rti-card border-[#A8843E]/40 bg-[var(--surface)] p-5">
               <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A8843E]">
@@ -179,6 +201,11 @@ export default async function InsightArticlePage({
               <ul className="mt-2.5 space-y-1 text-[var(--text-secondary)]">
                 {article.references.map((ref, idx) => (
                   <li key={idx}>• {ref}</li>
+                ))}
+                {article.referenceLinks?.map((ref) => (
+                  <li key={ref.url}>
+                    • <a href={ref.url} target="_blank" rel="noopener" className="font-semibold text-[var(--royal)] underline underline-offset-2 hover:no-underline">{ref.label}</a>
+                  </li>
                 ))}
               </ul>
               <p className="mt-3 flex items-center gap-1.5 border-t border-[var(--border-subtle)] pt-2.5 text-[11px] text-[var(--text-secondary)]">
