@@ -38,9 +38,11 @@ for (const agent of agents) {
     const { body } = await get("/sitemap.xml", agent);
     requireCondition(/<urlset\b/i.test(body), "Not a sitemap URL set");
     requireCondition(body.includes("<loc>" + origin + "/program</loc>"), "Catalogue missing");
+    requireCondition(body.includes("<loc>" + origin + "/training-perbankan</loc>"), "Bank training page missing");
+    requireCondition(body.includes("<loc>" + origin + "/training-lembaga-jasa-keuangan</loc>"), "LJK training page missing");
     requireCondition(!/<loc>https?:\/\/(?!rtiinstitute\.id(?:\/|<))/i.test(body), "Noncanonical sitemap URL");
   });
-  for (const path of ["/", "/program", "/tentang", "/kontak"]) {
+  for (const path of ["/", "/program", "/tentang", "/kontak", "/training-perbankan", "/training-lembaga-jasa-keuangan", "/in-house-training-perbankan"]) {
     await check(agent + " " + path, async () => {
       const { response, body } = await get(path, agent);
       checkIndexable(response, body);

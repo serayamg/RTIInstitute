@@ -29,13 +29,14 @@ import {
 } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Training Perbankan & Pelatihan Karyawan Bank 2027 (In-House & Publik)",
+  title: "Training Perbankan 2027 – Pelatihan SDM Bank",
   description:
-    "Penyedia training perbankan & pengembangan SDM bank terstruktur: 12 Academy, 306 program berbasis regulasi OJK & BI, 15 Flagship, In-House & Annual Learning Partnership.",
+    "Provider training perbankan untuk bank umum, BPD, bank syariah dan BPR/BPRS. Pilih pelatihan in-house atau publik dan ajukan proposal pengembangan SDM bank.",
   canonicalPath: "/training-perbankan",
   keywords: [
     "training perbankan",
     "pelatihan perbankan",
+    "provider training perbankan",
     "vendor training perbankan",
     "jasa training bank",
     "jasa pelatihan karyawan bank",
@@ -54,7 +55,7 @@ const TRAINING_PERBANKAN_FAQS: FaqSchemaItem[] = [
   {
     question: "Apakah program pelatihan perbankan RTI Institute bisa disesuaikan dengan kebutuhan spesifik bank?",
     answer:
-      "Ya. Seluruh 306 program dalam katalog 2027 dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
+      "Ya. Program dalam katalog 2027 dapat dikustomisasi studi kasus, simulasi, dan kertas kerjanya berdasarkan profil risiko, temuan audit internal, dan target Rencana Bisnis Bank (RBB) masing-masing institusi.",
   },
   {
     question: "Format penyelenggaraan apa saja yang tersedia?",
@@ -129,9 +130,9 @@ export default async function TrainingPerbankanPage() {
     ]),
     buildServiceJsonLd({
       siteUrl,
-      name: "Jasa Training Perbankan & Pengembangan SDM Bank — RTI Institute",
+      name: "Training Perbankan & Pengembangan SDM Bank",
       description:
-        "Layanan pelatihan perbankan terstruktur lintas 12 Academy dan 306 program untuk Bank Umum, BPD, Bank Syariah, BPR, dan LJK di Indonesia.",
+        `Layanan pelatihan perbankan dengan ${academies.length} Academy dan ${programCount} program untuk Bank Umum, BPD, Bank Syariah, BPR/BPRS, dan LJK di Indonesia.`,
       path: "/training-perbankan",
       serviceType: "Banking Corporate Training & Human Capital Development",
       providerName: settings.brand.name,
@@ -164,10 +165,10 @@ export default async function TrainingPerbankanPage() {
               <Building2 className="h-3.5 w-3.5" /> Banking Training &amp; Human Capital Development Partner
             </span>
             <h1 className="mt-4 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-5xl">
-              Solusi Training Perbankan untuk Membangun Kompetensi &amp; Kinerja SDM Bank
+              Training Perbankan untuk Pengembangan Kompetensi SDM Bank
             </h1>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              RTI Institute ({settings.brand.legalName}) menyediakan {programCount} program pelatihan
+              Sebagai penyedia training perbankan, RTI Institute ({settings.brand.legalName}) menawarkan {programCount} program pelatihan
               perbankan lintas {academies.length} Academy spesialis—dirancang bagi Divisi Human Capital,
               L&amp;D, Corporate University, dan Procurement untuk menjawab target bisnis, penguatan
               manajemen risiko, dan kepatuhan regulasi OJK &amp; Bank Indonesia.
@@ -450,6 +451,7 @@ export default async function TrainingPerbankanPage() {
           <h2 className="text-2xl font-bold text-[var(--text-primary)]">
             Kurasi Pelatihan Berdasarkan Jenis Institusi Keuangan
           </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Untuk perusahaan pembiayaan, asuransi, fintech, dan lembaga jasa keuangan nonbank, lihat <Link href="/training-lembaga-jasa-keuangan" className="font-semibold text-[var(--royal)] hover:underline">pelatihan khusus lembaga jasa keuangan</Link> dan konsultasikan kebutuhan tim Anda.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {segments.map((seg) => (
               <Link
@@ -505,7 +507,7 @@ export default async function TrainingPerbankanPage() {
         <ContextualLeadCta
           eyebrow="VENDOR TRAINING PERBANKAN TERSTRUKTUR"
           title="Siap Menyusun Program Training Perbankan untuk Tahun Anggaran Anda?"
-          description="Gunakan HRD Training Planner untuk memperoleh rekomendasi awal berbasis 306 program atau ajukan Request for Quotation (RFQ) resmi."
+          description={`Gunakan HRD Training Planner untuk memperoleh rekomendasi awal dari ${programCount} program atau ajukan permintaan penawaran (RFQ) resmi.`}
           whatsappNumber={settings.contact.whatsappNumber}
           whatsappMessage={`Halo Tim ${settings.brand.name}, kami ingin berkonsultasi mengenai kebutuhan training perbankan untuk institusi kami.`}
           primaryHref="/hrd-planner"
