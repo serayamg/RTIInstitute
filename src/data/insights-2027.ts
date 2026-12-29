@@ -25,6 +25,8 @@ export interface InsightArticle {
   reviewer: string;
   status: "PUBLISHED" | "DRAFT";
   summary: string;
+  video?: { youtubeId: string; title: string; durationLabel: string };
+  referenceLinks?: Array<{ label: string; url: string }>;
   keyTakeaways: string[];
   sections: InsightSection[];
   references: string[];
@@ -43,6 +45,112 @@ export const INSIGHT_PILLARS: Array<{ key: InsightPillarKey; label: string }> = 
 ];
 
 export const INSIGHT_ARTICLES_2027: InsightArticle[] = [
+  {
+    slug: "5-ancaman-keamanan-siber-perbankan-saat-nataru",
+    title: "5 Ancaman Keamanan Siber Perbankan Saat Libur Nataru",
+    seoTitle: "5 Ancaman Keamanan Siber Perbankan Saat Nataru",
+    seoDescription: "Kenali phishing, deepfake, ransomware, pengambilalihan akun, dan DDoS serta langkah aman bertransaksi saat libur Natal dan Tahun Baru.",
+    pillar: "digital-cyber",
+    pillarLabel: "Digital, AI & Cybersecurity",
+    searchIntent: "Edukasi keamanan siber perbankan dan perlindungan nasabah → Video Awareness",
+    readingMinutes: 4,
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    reviewer: "RTI Institute",
+    status: "PUBLISHED",
+    summary: "Libur Natal dan Tahun Baru tidak menghentikan transaksi digital. Ketahui lima risiko keamanan siber yang perlu diwaspadai, serta langkah sederhana untuk menjaga dana, data, dan kelancaran layanan perbankan. Tonton juga video edukasi singkat dari RTI Institute.",
+    video: {
+      youtubeId: "9HQYb93vpXw",
+      title: "5 Ancaman Keamanan Siber Perbankan Saat Nataru | Imbauan OJK",
+      durationLabel: "1 menit 31 detik"
+    },
+    keyTakeaways: [
+      "Waspadai pesan atau panggilan yang mendesak Anda memberikan data rahasia atau melakukan transaksi.",
+      "Gunakan aplikasi dan kanal resmi bank; jangan membagikan PIN, OTP, maupun kata sandi.",
+      "Bagi tim bank, pastikan pemantauan keamanan, mekanisme eskalasi, dan kesiapan respons insiden tetap berjalan selama liburan.",
+      "Jika mencurigai penipuan, segera hubungi bank melalui kanal resminya. Bila telah terjadi kerugian, laporkan melalui jalur resmi."
+    ],
+    sections: [
+      {
+        heading: "Mengapa keamanan siber perlu menjadi perhatian saat Nataru?",
+        paragraphs: [
+          "Saat libur akhir tahun, banyak orang tetap menggunakan layanan perbankan digital untuk berbelanja, membayar tagihan, atau mengirim uang. Kehati-hatian dalam menggunakan layanan tersebut tetap diperlukan, begitu pula kesiapan bank dalam melindungi nasabah.",
+          "Pada 21 Desember 2026, OJK menyampaikan imbauan agar perbankan memperkuat kesiagaan siber, termasuk pemantauan berkelanjutan, deteksi dini, respons insiden, dan pemulihan layanan. RTI Institute merangkum lima jenis risiko sebagai materi edukasi; daftar ini bukan kutipan atau klasifikasi resmi dari OJK."
+        ]
+      },
+      {
+        heading: "Lima ancaman siber yang perlu dikenali",
+        paragraphs: [
+          "Ancaman terhadap keamanan perbankan tidak selalu tampak seperti gangguan teknologi. Sebagian dimulai dari komunikasi yang terlihat meyakinkan, sementara sebagian lain dapat mengganggu sistem atau ketersediaan layanan."
+        ],
+        bullets: [
+          "Phishing: pesan atau situs palsu yang berupaya membuat korban menyerahkan informasi rahasia. Verifikasi informasi melalui aplikasi atau nomor resmi bank.",
+          "Deepfake: gambar, suara, atau video yang dimanipulasi untuk meniru identitas seseorang. Konfirmasi setiap permintaan pembayaran yang tidak biasa melalui kanal terpisah.",
+          "Ransomware: perangkat lunak berbahaya yang dapat menghambat akses terhadap data atau sistem. Bagi organisasi, pemulihan perlu disiapkan melalui prosedur dan cadangan yang teruji.",
+          "Pengambilalihan akun: akses tanpa izin ke akun seseorang. Gunakan kata sandi unik, aktifkan autentikasi tambahan bila tersedia, dan pantau notifikasi transaksi.",
+          "DDoS: gangguan yang dapat mengurangi atau menghentikan ketersediaan layanan digital. Tim bank perlu menyiapkan pemantauan, koordinasi, dan kesinambungan layanan."
+        ]
+      },
+      {
+        heading: "Cara menjaga transaksi digital tetap aman",
+        paragraphs: [
+          "Nasabah dapat memulai dari kebiasaan sederhana: berhenti sejenak ketika menerima pesan yang mencurigakan, memeriksa sumber informasi, dan menggunakan layanan resmi. Jangan terburu-buru mengikuti instruksi pihak yang mengaku mewakili bank.",
+          "Jika terjadi transaksi yang tidak dikenali, segera hubungi kanal resmi bank. Korban penipuan transaksi keuangan dapat melaporkan melalui Indonesia Anti-Scam Centre (IASC) dan kepolisian sesuai panduan pelaporan resmi."
+        ]
+      },
+      {
+        heading: "Apa yang perlu dipersiapkan oleh tim perbankan?",
+        paragraphs: [
+          "Kesiapan menghadapi insiden bukan hanya tanggung jawab unit teknologi informasi. Fungsi operasional, manajemen risiko, layanan nasabah, dan pihak terkait perlu memahami peran masing-masing, termasuk cara melaporkan dugaan insiden serta menjaga kesinambungan layanan."
+        ],
+        bullets: [
+          "Pastikan personel yang bertugas serta mekanisme eskalasi jelas selama libur.",
+          "Siapkan pemantauan layanan, prosedur respons, dan jalur komunikasi untuk nasabah.",
+          "Latih kesadaran keamanan siber secara berkala dengan contoh yang sesuai pekerjaan sehari-hari."
+        ]
+      },
+      {
+        heading: "Bagikan pengetahuan, bukan kepanikan",
+        paragraphs: [
+          "Video RTI Institute di bagian atas artikel merangkum lima ancaman ini dalam 91 detik. Bagikan kepada rekan kerja atau keluarga yang menggunakan layanan perbankan digital. Pengetahuan yang mudah dipahami membantu setiap orang mengambil keputusan dengan lebih hati-hati.",
+          "RTI Institute merupakan institusi independen, bukan bagian dari OJK. Materi ini bersifat edukatif dan tidak menggantikan petunjuk resmi bank, regulator, atau penanganan insiden oleh pihak berwenang."
+        ]
+      }
+    ],
+    references: [
+      "RTI Institute — 5 Ancaman Keamanan Siber Perbankan Saat Nataru | Imbauan OJK (video edukasi)."
+    ],
+    referenceLinks: [
+      {
+        label: "OJK — Siaran Pers SP 261/OJK/DKPU/XII/2026, 21 Desember 2026",
+        url: "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Minta-Bank-Perkuat-Keamanan-Siber-Jelang-Libur-Akhir-Tahun.aspx"
+      },
+      {
+        label: "Indonesia Anti-Scam Centre (IASC) — panduan pelaporan resmi",
+        url: "https://iasc.ojk.go.id/"
+      }
+    ],
+    keywords: [
+      "keamanan siber perbankan",
+      "ancaman siber Nataru",
+      "cyber security Indonesia",
+      "phishing perbankan",
+      "deepfake penipuan",
+      "ransomware",
+      "pengambilalihan akun",
+      "DDoS",
+      "transaksi perbankan digital aman",
+      "imbauan OJK",
+      "RTI Institute"
+    ],
+    relatedAcademyCodes: [
+      "DTC",
+      "GRC",
+      "IAC"
+    ],
+    ctaPath: "/academy/digital-banking-technology-cybersecurity",
+    ctaLabel: "Pelajari program Cybersecurity RTI"
+  },
   {
     slug: "panduan-menyusun-training-needs-analysis-bank",
     title: "Panduan Menyusun Training Needs Analysis (TNA) Bank Berbasis RBB 2027",
